@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1324">
+    <title>Dashboard — PesaTrack</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/tables.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/app-pages.css">
+    <script type="module" src="../js/modules/dashboard.js"></script>
+  </head>
+  <body>
+    <div class="app-shell" data-app-shell>
+      <main class="page-content" data-page-content>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Your money at a glance</p>
+            <h1 data-welcome>Dashboard</h1>
+            <p>Track every shilling and make your next move with confidence.</p>
+          </div>
+          <div class="field dashboard-month">
+            <label class="field__label" for="month-filter">Month</label>
+            <select class="select" id="month-filter" aria-label="Filter dashboard by month"></select>
+          </div>
+        </div>
+        <div class="notice" data-page-message role="status" aria-live="polite" hidden></div>
+        <p class="notice" data-firebase-notice data-kind="warning" role="status" aria-live="polite" hidden></p>
+
+        <section class="stat-grid dashboard-stats" aria-label="Financial summary">
+          <article class="card stat-card">
+            <p class="stat-card__label">Total Available Balance</p>
+            <p class="stat-card__value" data-summary="balance">—</p>
+            <p class="stat-card__detail">All recorded income less expenses</p>
+          </article>
+          <article class="card stat-card">
+            <p class="stat-card__label">Total Income</p>
+            <p class="stat-card__value text-positive" data-summary="income">—</p>
+            <p class="stat-card__detail" data-summary-period>Selected month</p>
+          </article>
+          <article class="card stat-card">
+            <p class="stat-card__label">Total Expenses</p>
+            <p class="stat-card__value" data-summary="expenses">—</p>
+            <p class="stat-card__detail" data-summary-period>Selected month</p>
+          </article>
+          <article class="card stat-card">
+            <p class="stat-card__label">Total Savings</p>
+            <p class="stat-card__value text-positive" data-summary="savings">—</p>
+            <p class="stat-card__detail">Across your savings goals</p>
+          </article>
+          <article class="card stat-card">
+            <p class="stat-card__label">Monthly Budget</p>
+            <p class="stat-card__value" data-summary="budget">—</p>
+            <p class="stat-card__detail" data-summary-period>Selected month</p>
+          </article>
+          <article class="card stat-card">
+            <p class="stat-card__label">Remaining Monthly Budget</p>
+            <p class="stat-card__value" data-summary="remaining">—</p>
+            <p class="stat-card__detail">Budget less selected-month expenses</p>
+          </article>
+        </section>
+
+        <section class="cluster quick-actions" aria-label="Quick actions">
+          <a class="button" href="income.html">＋ Add income</a>
+          <a class="button button--secondary" href="expenses.html">− Add expense</a>
+          <a class="button button--secondary" href="budgets.html">Set a budget</a>
+          <a class="button button--secondary" href="savings.html">Create savings goal</a>
+        </section>
+
+        <section class="dashboard-grid dashboard-charts" aria-label="Financial charts">
+          <article class="card">
+            <h2 class="card__title">Income vs. expenses</h2>
+            <p class="field__hint" data-chart-empty="comparison" hidden>No records to chart for this period yet.</p>
+            <div class="chart-container"><canvas data-chart="comparison" aria-label="Income compared to expenses across recent months" role="img"></canvas></div>
+          </article>
+          <article class="card">
+            <h2 class="card__title">Expense categories</h2>
+            <p class="field__hint" data-chart-empty="categories" hidden>No expense records to break down yet.</p>
+            <div class="chart-container chart-container--doughnut"><canvas data-chart="categories" aria-label="Expense breakdown by category" role="img"></canvas></div>
+          </article>
+          <article class="card dashboard-trend">
+            <h2 class="card__title">Monthly trends</h2>
+            <p class="field__hint" data-chart-empty="trends" hidden>No records to chart for recent months yet.</p>
+            <div class="chart-container"><canvas data-chart="trends" aria-label="Monthly income and expense trends" role="img"></canvas></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid dashboard-lower">
+          <article class="card">
+            <div class="section-heading">
+              <h2 class="card__title">Recent transactions</h2>
+              <div class="cluster">
+                <a href="income.html">Income</a>
+                <a href="expenses.html">Expenses</a>
+              </div>
+            </div>
+            <div class="table-container">
+              <table class="table">
+                <thead><tr><th>Date</th><th>Description</th><th>Type</th><th class="table__number">Amount</th></tr></thead>
+                <tbody data-recent-transactions></tbody>
+              </table>
+            </div>
+            <p class="empty-state" data-recent-empty hidden>No transactions recorded yet.</p>
+          </article>
+          <article class="card">
+            <h2 class="card__title">Budget progress</h2>
+            <div class="budget-list" data-dashboard-budgets></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid dashboard-lower">
+          <article class="card">
+            <h2 class="card__title">Money insights</h2>
+            <ul class="insight-list" data-insights></ul>
+          </article>
+          <article class="card">
+            <div class="section-heading">
+              <div>
+                <h2 class="card__title">Financial health score</h2>
+                <p class="field__hint">An internal tracker metric, not financial advice or a credit score.</p>
+              </div>
+              <strong class="health-score" data-health-score>—</strong>
+            </div>
+            <ul class="health-components" data-health-components></ul>
+          </article>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

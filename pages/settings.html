@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1324">
+    <title>Settings — PesaTrack</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/app-pages.css">
+    <link rel="stylesheet" href="../css/phase4.css">
+    <script type="module" src="../js/modules/settings.js"></script>
+  </head>
+  <body>
+    <div class="app-shell" data-app-shell>
+      <main class="page-content" data-page-content>
+        <div class="page-heading"><div><p class="eyebrow">Your account</p><h1>Settings</h1><p>Manage your profile, display preferences, and account access.</p></div></div>
+        <div class="notice" data-page-message role="status" aria-live="polite" hidden></div>
+        <p class="notice" data-firebase-notice data-kind="warning" role="status" aria-live="polite" hidden></p>
+        <div class="settings-grid">
+          <section class="card">
+            <h2 class="card__title">Profile</h2>
+            <form class="form profile-form" data-profile-form data-profile-photo-picker novalidate>
+              <div class="notice profile-form-message" data-form-message role="status" aria-live="polite" hidden></div>
+              <div class="profile-preview">
+                <div class="profile-photo-preview">
+                  <img data-profile-photo-preview alt="Profile photo preview" hidden>
+                  <span data-profile-photo-fallback aria-hidden="true">P</span>
+                </div>
+                <span data-profile-email></span>
+              </div>
+              <div class="field"><label class="field__label" for="profile-name">Display name</label><input class="input" name="displayName" id="profile-name" maxlength="100" required><p class="field__error" data-error-for="displayName"></p></div>
+              <div class="field">
+                <label class="field__label" for="profile-photo">Profile picture</label>
+                <div class="profile-photo-actions">
+                  <input class="input" id="profile-photo" type="file" accept="image/*" data-profile-photo-input>
+                  <button class="button button--secondary" type="button" data-profile-photo-remove disabled>Remove photo</button>
+                </div>
+                <p class="field__hint">Choose an image up to 5 MB. It will be resized before saving.</p>
+                <p class="field__hint profile-photo-status" data-profile-photo-status role="status" aria-live="polite"></p>
+              </div>
+              <button class="button" type="submit">Save profile</button>
+            </form>
+          </section>
+          <section class="card">
+            <h2 class="card__title">Preferences</h2>
+            <form class="form" data-preferences-form>
+              <div class="notice" data-form-message role="alert" aria-live="polite" hidden></div>
+              <div class="field"><label class="field__label" for="preference-currency">Display currency</label><select class="select" name="currency" id="preference-currency"><option value="TZS">Tanzanian shilling (TZS)</option><option value="USD">US dollar (USD)</option><option value="KES">Kenyan shilling (KES)</option></select></div>
+              <div class="field"><label class="field__label" for="preference-date">Date format</label><select class="select" name="dateFormat" id="preference-date"><option value="tz">5 Dec 2026</option><option value="dmy">05/12/2026</option><option value="mdy">12/05/2026</option><option value="iso">2026-12-05</option></select></div>
+              <div class="field"><label class="field__label" for="preference-theme">Theme</label><select class="select" name="theme" id="preference-theme"><option value="light">Light</option><option value="dark">Dark</option></select></div>
+              <label class="toggle-row"><input type="checkbox" class="checkbox" name="notificationsEnabled" id="preference-notifications"><span>Enable budget and recurring-item notifications</span></label>
+              <button class="button" type="submit">Save preferences</button>
+            </form>
+          </section>
+          <section class="card">
+            <h2 class="card__title">Change password</h2>
+            <p class="field__hint">Confirm your current password before choosing a new one.</p>
+            <form class="form" data-password-form novalidate>
+              <div class="notice" data-form-message role="alert" aria-live="polite" hidden></div>
+              <div class="field">
+                <label class="field__label" for="current-password">Current password</label>
+                <div class="password-field">
+                  <input class="input" type="password" name="currentPassword" id="current-password" autocomplete="current-password" required>
+                  <button class="password-toggle-btn" type="button" aria-label="Show password" aria-pressed="false" aria-controls="current-password">
+                    <svg data-eye-icon aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg data-eye-off-icon aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15.7 15.7 0 0 1-3.1 3.9"/><path d="M6.2 6.2C3.6 8 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4.1-.8"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="new-password">New password</label>
+                <div class="password-field">
+                  <input class="input" type="password" name="newPassword" id="new-password" autocomplete="new-password" required>
+                  <button class="password-toggle-btn" type="button" aria-label="Show password" aria-pressed="false" aria-controls="new-password">
+                    <svg data-eye-icon aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg data-eye-off-icon aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15.7 15.7 0 0 1-3.1 3.9"/><path d="M6.2 6.2C3.6 8 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4.1-.8"/></svg>
+                  </button>
+                </div>
+                <p class="field__hint">At least 8 characters, including a letter and a number.</p>
+              </div>
+              <button class="button" type="submit">Update password</button>
+            </form>
+          </section>
+          <section class="card">
+            <h2 class="card__title">Classroom demo data</h2>
+            <p>Optional Tanzanian sample data is written only to <code>users/{userId}/demoData</code>. It never enters your income, expenses, budgets, or savings records.</p>
+            <p class="field__hint">Seeding is manual, one-time, and cannot overwrite an existing demo set.</p>
+            <button class="button button--secondary" type="button" data-seed-demo>Seed separate demo data</button>
+          </section>
+          <section class="card settings-danger">
+            <h2 class="card__title">Sign out</h2>
+            <p class="field__hint">Sign out of PesaTrack on this device.</p>
+            <button class="button button--quiet" type="button" data-settings-sign-out>Sign out</button>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

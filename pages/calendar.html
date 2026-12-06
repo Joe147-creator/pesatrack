@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1324">
+    <title>Calendar — PesaTrack</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/app-pages.css">
+    <link rel="stylesheet" href="../css/phase4.css">
+    <script type="module" src="../js/modules/calendar.js"></script>
+  </head>
+  <body>
+    <div class="app-shell" data-app-shell>
+      <main class="page-content" data-page-content>
+        <div class="page-heading">
+          <div><p class="eyebrow">Dates and money</p><h1>Calendar</h1><p>Explore recorded activity and upcoming scheduled items.</p></div>
+          <div class="cluster">
+            <button class="button button--secondary" type="button" data-calendar-prev aria-label="Previous month">←</button>
+            <strong class="calendar-month-label" data-calendar-label></strong>
+            <button class="button button--secondary" type="button" data-calendar-next aria-label="Next month">→</button>
+          </div>
+        </div>
+        <div class="notice" data-page-message role="status" aria-live="polite" hidden></div>
+        <p class="notice" data-firebase-notice data-kind="warning" role="status" aria-live="polite" hidden></p>
+        <section class="calendar-layout">
+          <article class="card calendar-card">
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div class="calendar-grid" data-calendar-grid role="grid" aria-label="Transaction calendar"></div>
+            <div class="calendar-legend"><span><i class="calendar-dot calendar-dot--income"></i>Income</span><span><i class="calendar-dot calendar-dot--expense"></i>Expense</span></div>
+          </article>
+          <aside class="stack">
+            <article class="card">
+              <h2 class="card__title" data-selected-day-label>Selected day</h2>
+              <p class="field__hint" data-day-totals></p>
+              <div class="calendar-day-records" data-day-records></div>
+              <p class="empty-state" data-day-empty hidden>No transactions on this date.</p>
+            </article>
+            <article class="card">
+              <h2 class="card__title">Upcoming recurring items</h2>
+              <div class="upcoming-list" data-upcoming-recurring></div>
+              <p class="empty-state" data-upcoming-empty hidden>No recurring items are due in the next 30 days.</p>
+            </article>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

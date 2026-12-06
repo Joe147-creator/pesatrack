@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1324">
+    <title>Transactions — PesaTrack</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/tables.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/app-pages.css">
+    <link rel="stylesheet" href="../css/phase4.css">
+    <script type="module" src="../js/modules/transactions.js"></script>
+  </head>
+  <body>
+    <div class="app-shell" data-app-shell>
+      <main class="page-content" data-page-content>
+        <div class="page-heading"><div><p class="eyebrow">All activity</p><h1>Transactions</h1><p>Search, filter, and review your income and expenses together.</p></div></div>
+        <div class="notice" data-page-message role="status" aria-live="polite" hidden></div>
+        <p class="notice" data-firebase-notice data-kind="warning" role="status" aria-live="polite" hidden></p>
+        <section class="card filters transactions-filters" aria-label="Transaction filters">
+          <div class="field filter-search"><label class="field__label" for="transaction-search">Search</label><input class="input" id="transaction-search" type="search" placeholder="Search title, source or category"></div>
+          <div class="field"><label class="field__label" for="transaction-type">Type</label><select class="select" id="transaction-type"><option value="">All types</option><option value="Income">Income</option><option value="Expense">Expense</option></select></div>
+          <div class="field"><label class="field__label" for="transaction-from">From</label><input class="input" id="transaction-from" type="date"></div>
+          <div class="field"><label class="field__label" for="transaction-to">To</label><input class="input" id="transaction-to" type="date"></div>
+          <div class="field"><label class="field__label" for="transaction-category">Category</label><select class="select" id="transaction-category"><option value="">All categories</option></select></div>
+          <div class="field"><label class="field__label" for="transaction-payment">Payment method</label><select class="select" id="transaction-payment"><option value="">All methods</option></select></div>
+          <div class="field"><label class="field__label" for="transaction-sort">Sort</label><select class="select" id="transaction-sort"><option value="date-desc">Newest first</option><option value="date-asc">Oldest first</option><option value="amount-desc">Amount: high to low</option><option value="amount-asc">Amount: low to high</option><option value="title-asc">Title: A–Z</option></select></div>
+        </section>
+        <section class="card records-card">
+          <div class="section-heading"><h2 class="card__title">Transaction history</h2><span class="field__hint" data-transaction-count></span></div>
+          <div class="table-container"><table class="table"><thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Source / category</th><th>Payment method</th><th class="table__number">Amount</th></tr></thead><tbody data-transactions-body></tbody></table></div>
+          <p class="empty-state" data-transactions-empty hidden>No transactions match your filters.</p>
+          <nav class="pagination" aria-label="Transaction pages">
+            <label class="field pagination-size"><span class="field__label">Rows per page</span><select class="select" data-page-size><option>10</option><option>20</option><option>50</option></select></label>
+            <div class="cluster"><button class="button button--secondary" type="button" data-page-prev>Previous</button><span data-page-indicator></span><button class="button button--secondary" type="button" data-page-next>Next</button></div>
+          </nav>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

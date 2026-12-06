@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1324">
+    <title>Budgets — PesaTrack</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/app-pages.css">
+    <script type="module" src="../js/modules/budgets.js"></script>
+  </head>
+  <body>
+    <div class="app-shell" data-app-shell>
+      <main class="page-content" data-page-content>
+        <div class="page-heading">
+          <div><p class="eyebrow">Plan ahead</p><h1>Budgets</h1><p>Set a monthly limit for all spending or individual categories.</p></div>
+          <button class="button" type="button" data-open-budget>Add budget</button>
+        </div>
+        <div class="notice" data-page-message role="status" aria-live="polite" hidden></div>
+        <p class="notice" data-firebase-notice data-kind="warning" role="status" aria-live="polite" hidden></p>
+        <section class="card budget-controls">
+          <div class="field"><label class="field__label" for="budget-period-filter">Viewing month</label><input class="input" id="budget-period-filter" type="month"></div>
+          <p class="field__hint">Alerts appear at 50%, 80%, 100%, and when spending exceeds a budget.</p>
+        </section>
+        <section class="budget-grid" data-budget-list aria-live="polite"></section>
+        <p class="empty-state card" data-budget-empty hidden>No budgets for this month. Add a monthly or category budget to get started.</p>
+        <dialog class="modal" data-budget-dialog aria-labelledby="budget-dialog-title">
+          <form class="form modal__content" data-budget-form novalidate>
+            <div class="section-heading"><h2 id="budget-dialog-title" data-budget-dialog-title>New budget</h2><button class="icon-button" type="button" data-close-budget aria-label="Close">×</button></div>
+            <div class="notice" data-form-message role="alert" aria-live="polite" hidden></div>
+            <div class="field"><label class="field__label" for="budget-title">Budget name (optional)</label><input class="input" id="budget-title" name="title" maxlength="100" placeholder="e.g. Household budget"><p class="field__error" data-error-for="title"></p></div>
+            <div class="form__row">
+              <div class="field"><label class="field__label" for="budget-category">Budget type</label><select class="select" id="budget-category" name="category" required><option value="All categories">Monthly (all categories)</option></select><p class="field__error" data-error-for="category"></p></div>
+              <div class="field"><label class="field__label" for="budget-amount">Limit (TZS)</label><input class="input" id="budget-amount" name="amount" type="number" min="0.01" step="any" required><p class="field__error" data-error-for="amount"></p></div>
+            </div>
+            <div class="field"><label class="field__label" for="budget-period">Month</label><input class="input" id="budget-period" name="period" type="month" required><p class="field__error" data-error-for="period"></p></div>
+            <div class="form__actions"><button class="button button--secondary" type="button" data-close-budget>Cancel</button><button class="button" type="submit">Save budget</button></div>
+          </form>
+        </dialog>
+      </main>
+    </div>
+  </body>
+</html>

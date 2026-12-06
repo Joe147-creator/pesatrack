@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1324">
+    <title>Recurring items — PesaTrack</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/app-pages.css">
+    <link rel="stylesheet" href="../css/phase4.css">
+    <script type="module" src="../js/modules/recurring.js"></script>
+  </head>
+  <body>
+    <div class="app-shell" data-app-shell>
+      <main class="page-content" data-page-content>
+        <div class="page-heading">
+          <div><p class="eyebrow">Scheduled records, never automatic</p><h1>Recurring items</h1><p>Review each due occurrence and record it only when you choose.</p></div>
+          <button class="button" type="button" data-open-recurring>Add recurring item</button>
+        </div>
+        <div class="notice" data-page-message role="status" aria-live="polite" hidden></div>
+        <p class="notice" data-firebase-notice data-kind="warning" role="status" aria-live="polite" hidden></p>
+        <p class="notice notice--info">PesaTrack never posts recurring transactions automatically. Use “Record due item” to add one occurrence; each occurrence is deduplicated by schedule and due date.</p>
+        <section class="recurring-list" data-recurring-list></section>
+        <p class="empty-state card" data-recurring-empty hidden>No recurring items yet.</p>
+        <dialog class="modal" data-recurring-dialog aria-labelledby="recurring-dialog-title">
+          <form class="form modal__content" data-recurring-form novalidate>
+            <div class="section-heading"><h2 id="recurring-dialog-title" data-recurring-title>New recurring item</h2><button class="icon-button" type="button" data-close-recurring aria-label="Close">×</button></div>
+            <div class="notice" data-form-message role="alert" aria-live="polite" hidden></div>
+            <div class="form__row">
+              <div class="field"><label class="field__label" for="recurring-type">Record type</label><select class="select" name="type" id="recurring-type"><option value="expenses">Expense</option><option value="income">Income</option></select></div>
+              <div class="field"><label class="field__label" for="recurring-frequency">Frequency</label><select class="select" name="frequency" id="recurring-frequency"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select><p class="field__error" data-error-for="frequency"></p></div>
+            </div>
+            <div class="field"><label class="field__label" for="recurring-title">Title</label><input class="input" name="title" id="recurring-title" maxlength="100" required><p class="field__error" data-error-for="title"></p></div>
+            <div class="field" data-source-wrap hidden><label class="field__label" for="recurring-source">Income source</label><input class="input" name="source" id="recurring-source" maxlength="100"><p class="field__error" data-error-for="source"></p></div>
+            <div class="form__row">
+              <div class="field"><label class="field__label" for="recurring-amount">Amount (TZS)</label><input class="input" name="amount" id="recurring-amount" type="number" min="0.01" step="any" required><p class="field__error" data-error-for="amount"></p></div>
+              <div class="field"><label class="field__label" for="recurring-date">Next due date</label><input class="input" name="date" id="recurring-date" type="date" required><p class="field__error" data-error-for="date"></p></div>
+            </div>
+            <div class="form__row">
+              <div class="field"><label class="field__label" for="recurring-category">Category</label><select class="select" name="category" id="recurring-category" required></select><p class="field__error" data-error-for="category"></p></div>
+              <div class="field"><label class="field__label" for="recurring-payment">Payment method</label><select class="select" name="paymentMethod" id="recurring-payment" required></select><p class="field__error" data-error-for="paymentMethod"></p></div>
+            </div>
+            <div class="form__actions"><button class="button button--secondary" type="button" data-close-recurring>Cancel</button><button class="button" type="submit">Save schedule</button></div>
+          </form>
+        </dialog>
+      </main>
+    </div>
+  </body>
+</html>

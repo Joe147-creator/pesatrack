@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1324">
+    <title>Analytics & reports — PesaTrack</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/tables.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/app-pages.css">
+    <link rel="stylesheet" href="../css/phase4.css">
+    <script type="module" src="../js/modules/analytics.js"></script>
+  </head>
+  <body>
+    <div class="app-shell" data-app-shell>
+      <main class="page-content" data-page-content>
+        <div class="page-heading">
+          <div><p class="eyebrow">Real records, useful patterns</p><h1>Analytics & reports</h1><p>Review and compare your recorded income and expenses.</p></div>
+          <div class="cluster">
+            <button class="button button--secondary" type="button" data-export-csv>Download CSV</button>
+            <button class="button" type="button" data-export-pdf>Download PDF</button>
+          </div>
+        </div>
+        <div class="notice" data-page-message role="status" aria-live="polite" hidden></div>
+        <p class="notice" data-firebase-notice data-kind="warning" role="status" aria-live="polite" hidden></p>
+        <section class="card filters analytics-filters" aria-label="Report filters">
+          <div class="field"><label class="field__label" for="period-type">Report period</label><select class="select" id="period-type"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly" selected>Monthly</option><option value="yearly">Yearly</option></select></div>
+          <div class="field"><label class="field__label" for="period-value">Select period</label><input class="input" id="period-value" type="month"></div>
+          <div class="field"><label class="field__label" for="category-filter">Category</label><select class="select" id="category-filter"><option value="">All categories</option></select></div>
+          <p class="field__hint analytics-period-note" data-comparison-period></p>
+        </section>
+        <section class="stat-grid analytics-stats" aria-label="Selected period totals">
+          <article class="card stat-card"><p class="stat-card__label">Income</p><p class="stat-card__value text-positive" data-report-total="income">—</p></article>
+          <article class="card stat-card"><p class="stat-card__label">Expenses</p><p class="stat-card__value" data-report-total="expenses">—</p></article>
+          <article class="card stat-card"><p class="stat-card__label">Net</p><p class="stat-card__value" data-report-total="net">—</p></article>
+          <article class="card stat-card"><p class="stat-card__label">Records</p><p class="stat-card__value" data-report-total="count">—</p></article>
+        </section>
+        <section class="dashboard-grid analytics-charts">
+          <article class="card"><h2 class="card__title">This period vs previous</h2><p class="field__hint" data-analytics-empty="compare" hidden>No records in either period to compare.</p><div class="chart-container"><canvas data-analytics-chart="compare" role="img" aria-label="Income and expenses compared with the previous period" hidden></canvas></div></article>
+          <article class="card"><h2 class="card__title">Expense categories</h2><p class="field__hint" data-analytics-empty="categories" hidden>No expenses in this period.</p><div class="chart-container chart-container--doughnut"><canvas data-analytics-chart="categories" role="img" aria-label="Expenses by category" hidden></canvas></div></article>
+          <article class="card analytics-trend"><h2 class="card__title">Activity within the period</h2><p class="field__hint" data-analytics-empty="trend" hidden>No transactions in this period.</p><div class="chart-container"><canvas data-analytics-chart="trend" role="img" aria-label="Income and expense activity within the selected period" hidden></canvas></div></article>
+        </section>
+        <section class="card">
+          <div class="section-heading"><h2 class="card__title">Category comparison</h2><span class="field__hint" data-report-label></span></div>
+          <div class="table-container"><table class="table"><thead><tr><th>Expense category</th><th class="table__number">Total</th><th class="table__number">Share</th></tr></thead><tbody data-category-rows></tbody></table></div>
+          <p class="empty-state" data-category-empty hidden>No category totals for this period.</p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1324">
+    <title>Savings challenges — PesaTrack</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/app-pages.css">
+    <link rel="stylesheet" href="../css/phase4.css">
+    <script type="module" src="../js/modules/challenges.js"></script>
+  </head>
+  <body>
+    <div class="app-shell" data-app-shell>
+      <main class="page-content" data-page-content>
+        <div class="page-heading">
+          <div><p class="eyebrow">Small steps, real progress</p><h1>Savings challenges</h1><p>Set a target and celebrate each milestone along the way.</p></div>
+          <button class="button" type="button" data-open-challenge>Create challenge</button>
+        </div>
+        <div class="notice" data-page-message role="status" aria-live="polite" hidden></div>
+        <p class="notice" data-firebase-notice data-kind="warning" role="status" aria-live="polite" hidden></p>
+        <section class="challenge-grid" data-challenge-list></section>
+        <p class="empty-state card" data-challenge-empty hidden>No savings challenges yet. Create one to start tracking milestones.</p>
+        <dialog class="modal" data-challenge-dialog aria-labelledby="challenge-dialog-title">
+          <form class="form modal__content" data-challenge-form novalidate>
+            <div class="section-heading"><h2 id="challenge-dialog-title" data-challenge-title>Create savings challenge</h2><button class="icon-button" type="button" data-close-challenge aria-label="Close">×</button></div>
+            <div class="notice" data-form-message role="alert" aria-live="polite" hidden></div>
+            <div class="field"><label class="field__label" for="challenge-name">Challenge name</label><input class="input" name="title" id="challenge-name" maxlength="100" required><p class="field__error" data-error-for="title"></p></div>
+            <div class="field"><label class="field__label" for="challenge-target">Savings target (TZS)</label><input class="input" name="targetAmount" id="challenge-target" type="number" min="0.01" step="any" required><p class="field__error" data-error-for="targetAmount"></p></div>
+            <div class="form__row">
+              <div class="field"><label class="field__label" for="challenge-start">Start date</label><input class="input" name="startDate" id="challenge-start" type="date" required><p class="field__error" data-error-for="startDate"></p></div>
+              <div class="field"><label class="field__label" for="challenge-end">Target date</label><input class="input" name="targetDate" id="challenge-end" type="date" required><p class="field__error" data-error-for="targetDate"></p></div>
+            </div>
+            <div class="form__actions"><button class="button button--secondary" type="button" data-close-challenge>Cancel</button><button class="button" type="submit">Save challenge</button></div>
+          </form>
+        </dialog>
+        <dialog class="modal" data-challenge-contribution-dialog aria-labelledby="challenge-contribution-title">
+          <form class="form modal__content" data-challenge-contribution-form novalidate>
+            <div class="section-heading"><h2 id="challenge-contribution-title">Add to challenge</h2><button class="icon-button" type="button" data-close-challenge-contribution aria-label="Close">×</button></div>
+            <div class="notice" data-form-message role="alert" aria-live="polite" hidden></div>
+            <div class="field"><label class="field__label" for="challenge-contribution">Contribution (TZS)</label><input class="input" type="number" name="amount" id="challenge-contribution" min="0.01" step="any" required></div>
+            <div class="form__actions"><button class="button button--secondary" type="button" data-close-challenge-contribution>Cancel</button><button class="button" type="submit">Add contribution</button></div>
+          </form>
+        </dialog>
+      </main>
+    </div>
+  </body>
+</html>

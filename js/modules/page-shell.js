@@ -1,0 +1,389 @@
+import { signOut } from '../firebase/auth.js';
+import { isFirebaseConfigured } from '../firebase/firebase-config.js';
+import { getUserSettingsAndProfile } from '../services/preferences-service.js';
+import { saveDisplayPreferences } from '../utils/display-preferences.js';
+import {
+  cacheUserProfile,
+  getProfileCacheKey,
+  readCachedUserProfile
+} from '../utils/profile-cache.js';
+
+const themeKey = 'pesatrack-theme';
+const profileChannelName = 'pesatrack-profile-updates';
+let profileChannel = null;
+let profileSyncInitialized = false;
+let activeProfileUserId = '';
+let activeProfileUser = null;
+const navigation = [
+  { id: 'dashboard', label: 'Dashboard', href: 'dashboard.html', icon: '▦' },
+  { id: 'income', label: 'Income', href: 'income.html', icon: '+' },
+  { id: 'expenses', label: 'Expenses', href: 'expenses.html', icon: '−' },
+  { id: 'transactions', label: 'Transactions', href: 'transactions.html', icon: '≡' },
+  { id: 'analytics', label: 'Analytics', href: 'analytics.html', icon: '▤' },
+  { id: 'calendar', label: 'Calendar', href: 'calendar.html', icon: '▦' },
+  { id: 'recurring', label: 'Recurring', href: 'recurring.html', icon: '↻' },
+  { id: 'budgets', label: 'Budgets', href: 'budgets.html', icon: '◷' },
+  { id: 'savings', label: 'Savings', href: 'savings.html', icon: '◎' },
+  { id: 'challenges', label: 'Challenges', href: 'challenges.html', icon: '◇' },
+  { id: 'notifications', label: 'Notifications', href: 'notifications.html', icon: '♧' },
+  { id: 'settings', label: 'Settings', href: 'settings.html', icon: '⚙' }
+];
+
+function renderShell(mount, activePage) {
+  const links = navigation.map(({ id, label, href, icon }) => (
+    `<a class="sidebar__link" href="${href}"${id === activePage ? ' aria-current="page"' : ''}>`
+      + `<span class="sidebar__link-icon" aria-hidden="true">${icon}</span>`
+      + `<span class="sidebar__link-label">${label}</span></a>`
+  )).join('');
+
+  mount.classList.add('app-shell');
+  mount.insertAdjacentHTML('afterbegin', `
+    <aside class="sidebar" id="app-sidebar" aria-label="Main navigation">
+      <a class="sidebar__brand" href="dashboard.html" aria-label="PesaTrack dashboard">
+        <span class="sidebar__brand-mark" aria-hidden="true">P</span>
+        <span class="sidebar__brand-name">PesaTrack</span>
+      </a>
+      <nav class="sidebar__nav">${links}</nav>
+      <div class="sidebar__footer">
+        <div class="sidebar__profile">
+          <span class="user-avatar" aria-hidden="true">
+            <img data-user-avatar-image alt="" hidden>
+            <span data-user-avatar-fallback>P</span>
+          </span>
+          <span class="sidebar__profile-details">
+            <span class="sidebar__profile-name" data-sidebar-user-name></span>
+            <span class="sidebar__profile-email" data-sidebar-user-email></span>
+          </span>
+        </div>
+        <button class="sidebar__link" type="button" data-sign-out>
+          <span class="sidebar__link-icon" aria-hidden="true">↪</span>
+          <span class="sidebar__link-label">Sign out</span>
+        </button>
+      </div>
+    </aside>
+    <button class="sidebar-backdrop" type="button" data-sidebar-backdrop aria-label="Close navigation"></button>
+    <div class="app-main">
+      <header class="app-header">
+        <div class="cluster">
+          <button class="icon-button icon-button--menu" type="button" data-sidebar-toggle aria-controls="app-sidebar" aria-expanded="false" aria-label="Open navigation">☰</button>
+          <span class="app-header__user">
+            <span class="user-avatar" aria-hidden="true">
+              <img data-user-avatar-image alt="" hidden>
+              <span data-user-avatar-fallback>P</span>
+            </span>
+            <span class="app-header__greeting" data-user-name></span>
+          </span>
+        </div>
+        <div class="app-header__actions">
+          <button class="icon-button" type="button" data-sidebar-collapse aria-label="Collapse navigation" title="Collapse navigation">⇤</button>
+          <button class="button button--secondary" type="button" data-theme-toggle>Dark mode</button>
+        </div>
+      </header>
+    </div>
+  `);
+
+  const content = mount.querySelector('[data-page-content]');
+  if (content) {
+    mount.querySelector('.app-main').append(content);
+    addPageContext(content, activePage);
+  }
+}
+
+function addPageContext(content, activePage) {
+  const heading = content.querySelector('.page-heading');
+  if (!heading) {
+    return;
+  }
+
+  const label = navigation.find(({ id }) => id === activePage)?.label || activePage;
+  const context = document.createElement('div');
+  context.className = `page-context${activePage === 'dashboard' ? ' page-context--dashboard' : ''}`;
+
+  if (activePage === 'dashboard') {
+    const indicator = document.createElement('span');
+    indicator.className = 'page-context__indicator';
+    indicator.textContent = 'Main dashboard';
+    context.append(indicator);
+  } else {
+    const breadcrumb = document.createElement('nav');
+    breadcrumb.className = 'page-context__breadcrumb';
+    breadcrumb.setAttribute('aria-label', 'Breadcrumb');
+
+    const dashboard = document.createElement('a');
+    dashboard.href = 'dashboard.html';
+    dashboard.textContent = 'Dashboard';
+    const separator = document.createElement('span');
+    separator.setAttribute('aria-hidden', 'true');
+    separator.textContent = '/';
+    const currentPage = document.createElement('span');
+    currentPage.setAttribute('aria-current', 'page');
+    currentPage.textContent = label;
+    breadcrumb.append(dashboard, separator, currentPage);
+
+    const backLink = document.createElement('a');
+    backLink.className = 'button page-context__back';
+    backLink.href = 'dashboard.html';
+    backLink.textContent = '← Back to Dashboard';
+    context.append(breadcrumb, backLink);
+  }
+
+  heading.before(context);
+}
+
+function applyTheme(theme) {
+  const selected = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = selected;
+  const button = document.querySelector('[data-theme-toggle]');
+
+  if (button) {
+    const next = selected === 'dark' ? 'light' : 'dark';
+    button.textContent = `${next === 'dark' ? 'Dark' : 'Light'} mode`;
+    button.setAttribute('aria-label', `Switch to ${next} mode`);
+  }
+
+  try {
+    window.localStorage.setItem(themeKey, selected);
+  } catch (error) {
+    console.warn('Theme preference could not be saved.', error);
+  }
+}
+
+export function applyUserTheme(theme) {
+  applyTheme(theme);
+}
+
+export function updateUserProfileDisplay(user, photoSource = undefined) {
+  const displayName = user?.displayName || user?.email || 'Welcome';
+  const fallback = displayName.trim().charAt(0).toUpperCase() || 'P';
+  const photoURL = photoSource === undefined ? user?.photoURL || '' : photoSource || '';
+
+  document.querySelector('[data-user-name]').textContent = displayName;
+  document.querySelector('[data-sidebar-user-name]').textContent = displayName;
+  document.querySelector('[data-sidebar-user-email]').textContent = user?.email || '';
+
+  document.querySelectorAll('[data-user-avatar-image]').forEach((image) => {
+    const placeholder = image.parentElement.querySelector('[data-user-avatar-fallback]');
+    placeholder.textContent = fallback;
+    image.onerror = () => {
+      if (image.getAttribute('src') !== photoURL) {
+        return;
+      }
+      image.hidden = true;
+      placeholder.hidden = false;
+    };
+    image.onload = () => {
+      if (image.getAttribute('src') !== photoURL) {
+        return;
+      }
+      image.hidden = false;
+      placeholder.hidden = true;
+    };
+
+    if (photoURL) {
+      image.src = photoURL;
+    } else {
+      image.removeAttribute('src');
+      image.hidden = true;
+      placeholder.hidden = false;
+    }
+  });
+}
+
+function applyCachedProfile(profile) {
+  if (!activeProfileUser) {
+    return;
+  }
+  activeProfileUser = {
+    ...activeProfileUser,
+    displayName: profile.displayName || activeProfileUser.displayName,
+    email: profile.email || activeProfileUser.email
+  };
+  const photoSource = profile.photoOverride
+    ? profile.photoSource
+    : activeProfileUser.photoURL || profile.photoSource || undefined;
+  updateUserProfileDisplay(activeProfileUser, photoSource);
+}
+
+function initializeProfileSync() {
+  if (profileSyncInitialized) {
+    return;
+  }
+  profileSyncInitialized = true;
+  if (typeof BroadcastChannel === 'function') {
+    try {
+      profileChannel = new BroadcastChannel(profileChannelName);
+    } catch (error) {
+      console.warn('Live profile updates are unavailable in this browser.', error);
+    }
+  }
+  profileChannel?.addEventListener('message', ({ data }) => {
+    if (!data || data.uid !== activeProfileUserId || typeof data.uid !== 'string') {
+      return;
+    }
+    const profile = {
+      displayName: typeof data.displayName === 'string' ? data.displayName : '',
+      email: typeof data.email === 'string' ? data.email : '',
+      photoSource: typeof data.photoSource === 'string' ? data.photoSource : '',
+      photoOverride: data.photoOverride === true
+    };
+    cacheUserProfile(data.uid, profile);
+    applyCachedProfile(profile);
+  });
+  window.addEventListener('storage', (event) => {
+    if (!activeProfileUserId || event.key !== getProfileCacheKey(activeProfileUserId)) {
+      return;
+    }
+    const cached = readCachedUserProfile(activeProfileUserId);
+    if (cached) {
+      applyCachedProfile(cached);
+    }
+  });
+}
+
+export function publishUserProfileUpdate(user, photoSource, photoOverride = false) {
+  if (!user?.uid) {
+    return;
+  }
+  const profile = {
+    displayName: user.displayName || '',
+    email: user.email || '',
+    photoSource: typeof photoSource === 'string' ? photoSource : '',
+    photoOverride: photoOverride === true
+  };
+  cacheUserProfile(user.uid, profile);
+  updateUserProfileDisplay(user, photoSource);
+  if (!profileChannel) {
+    return;
+  }
+  profileChannel.postMessage({
+    uid: user.uid,
+    ...profile
+  });
+}
+
+export function initializePageShell(activePage) {
+  const mount = document.querySelector('[data-app-shell]');
+  if (!mount) {
+    throw new Error('The application shell mount is missing.');
+  }
+
+  renderShell(mount, activePage);
+  initializeProfileSync();
+
+  let savedTheme = 'light';
+  try {
+    savedTheme = window.localStorage.getItem(themeKey) || 'light';
+  } catch (error) {
+    console.warn('Theme preference could not be read.', error);
+  }
+  applyTheme(savedTheme);
+
+  document.querySelector('[data-theme-toggle]').addEventListener('click', () => {
+    applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+
+  const sidebar = document.querySelector('.sidebar');
+  const toggle = document.querySelector('[data-sidebar-toggle]');
+  const backdrop = document.querySelector('[data-sidebar-backdrop]');
+  const signOutButton = document.querySelector('[data-sign-out]');
+  signOutButton.disabled = !isFirebaseConfigured();
+  const setDrawerOpen = (open) => {
+    sidebar.classList.toggle('is-open', open);
+    backdrop.classList.toggle('is-visible', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  };
+
+  toggle.addEventListener('click', () => {
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      setDrawerOpen(!sidebar.classList.contains('is-open'));
+      return;
+    }
+
+    document.body.classList.toggle('sidebar-collapsed');
+  });
+  backdrop.addEventListener('click', () => setDrawerOpen(false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      setDrawerOpen(false);
+    }
+  });
+  document.querySelector('[data-sidebar-collapse]').addEventListener('click', () => {
+    document.body.classList.toggle('sidebar-collapsed');
+  });
+
+  signOutButton.addEventListener('click', async () => {
+    signOutButton.disabled = true;
+    try {
+      await signOut();
+      window.location.replace('../login.html');
+    } catch (error) {
+      console.error('Unable to sign out.', error);
+      const notice = document.querySelector('[data-page-message]');
+      if (notice) {
+        notice.hidden = false;
+        notice.dataset.kind = 'error';
+        notice.textContent = 'Could not sign out. Please try again.';
+      }
+      signOutButton.disabled = false;
+    }
+  });
+
+  return {
+    async setUser(user) {
+      activeProfileUserId = user.uid;
+      activeProfileUser = {
+        uid: user.uid,
+        displayName: user.displayName || '',
+        email: user.email || '',
+        photoURL: user.photoURL || null
+      };
+      const cachedProfile = readCachedUserProfile(user.uid);
+      if (cachedProfile) {
+        applyCachedProfile(cachedProfile);
+      } else {
+        updateUserProfileDisplay(user);
+      }
+      try {
+        const {
+          preferences,
+          displayName,
+          profilePhotoData,
+          photoURL,
+          hasProfilePhotoOverride
+        } = await getUserSettingsAndProfile(user.uid);
+        activeProfileUser = {
+          uid: user.uid,
+          displayName: displayName || user.displayName || '',
+          email: user.email || '',
+          photoURL: user.photoURL || null
+        };
+        const photoSource = hasProfilePhotoOverride
+          ? profilePhotoData || photoURL
+          : user.photoURL || '';
+        cacheUserProfile(user.uid, {
+          displayName: activeProfileUser.displayName,
+          email: user.email || '',
+          photoSource,
+          photoOverride: hasProfilePhotoOverride
+        });
+        updateUserProfileDisplay(
+          activeProfileUser,
+          hasProfilePhotoOverride ? photoSource : undefined
+        );
+        saveDisplayPreferences(preferences);
+        applyTheme(preferences.theme);
+        return preferences;
+      } catch (error) {
+        console.error('Unable to load account preferences.', error);
+        const notice = document.querySelector('[data-page-message]');
+        if (notice) {
+          notice.hidden = false;
+          notice.dataset.kind = 'warning';
+          notice.textContent = 'Your account preferences could not be loaded. Current device defaults are in use.';
+        }
+        return null;
+      }
+    }
+  };
+}

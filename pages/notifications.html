@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1324">
+    <title>Notifications — PesaTrack</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/app-pages.css">
+    <link rel="stylesheet" href="../css/phase4.css">
+    <script type="module" src="../js/modules/notifications.js"></script>
+  </head>
+  <body>
+    <div class="app-shell" data-app-shell>
+      <main class="page-content" data-page-content>
+        <div class="page-heading">
+          <div><p class="eyebrow">Account activity</p><h1>Notifications</h1><p>Budget and recurring-item alerts are deduplicated per event.</p></div>
+          <button class="button button--secondary" type="button" data-mark-all-read>Mark all as read</button>
+        </div>
+        <div class="notice" data-page-message role="status" aria-live="polite" hidden></div>
+        <p class="notice" data-firebase-notice data-kind="warning" role="status" aria-live="polite" hidden></p>
+        <div class="notification-filters" role="group" aria-label="Filter notifications">
+          <button class="button" type="button" data-notification-filter="all" aria-pressed="true">All</button>
+          <button class="button button--secondary" type="button" data-notification-filter="unread" aria-pressed="false">Unread</button>
+        </div>
+        <section class="notification-list" data-notification-list aria-live="polite"></section>
+        <p class="empty-state card" data-notification-empty hidden>No notifications to show.</p>
+      </main>
+    </div>
+  </body>
+</html>

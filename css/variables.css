@@ -1,0 +1,91 @@
+:root {
+  color-scheme: light;
+
+  --color-sidebar: #0b1324;
+  --color-sidebar-hover: #17243b;
+  --color-sidebar-active: #19382f;
+  --color-sidebar-text: #c4cede;
+  --color-sidebar-muted: #8290a8;
+
+  --color-background: #f3f6f9;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f7fa;
+  --color-border: #dfe6ee;
+  --color-border-strong: #cbd6e2;
+  --color-text: #172438;
+  --color-text-muted: #63728a;
+  --color-text-subtle: #8b95a6;
+
+  --color-primary: #176b55;
+  --color-primary-hover: #125844;
+  --color-primary-soft: #e8f4ef;
+  --color-on-primary: #ffffff;
+  --color-positive: #16835d;
+  --color-positive-soft: #e8f6ef;
+  --color-negative: #c44646;
+  --color-negative-soft: #fff0ef;
+  --color-warning: #a87518;
+  --color-warning-soft: #fff7e6;
+  --color-gold: #c69a43;
+  --color-accent-text: #86601c;
+  --color-focus: #4a9cff;
+
+  --font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: 1.875rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999px;
+  --shadow-card: 0 12px 32px rgb(22 34 53 / 6%), 0 2px 6px rgb(22 34 53 / 3%);
+  --shadow-card-hover: 0 18px 42px rgb(22 34 53 / 10%), 0 4px 10px rgb(22 34 53 / 4%);
+  --shadow-control: 0 2px 5px rgb(22 34 53 / 8%);
+
+  --sidebar-width: 16rem;
+  --sidebar-collapsed-width: 5rem;
+  --content-max-width: 90rem;
+  --transition-fast: 160ms ease;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-background: #111827;
+  --color-surface: #182235;
+  --color-surface-muted: #202c40;
+  --color-border: #2c394e;
+  --color-border-strong: #43536b;
+  --color-text: #edf2fa;
+  --color-text-muted: #a7b2c4;
+  --color-text-subtle: #8390a4;
+
+  --color-primary: #47b58a;
+  --color-primary-hover: #64c99f;
+  --color-primary-soft: #19392f;
+  --color-on-primary: #10251c;
+  --color-positive: #55c391;
+  --color-positive-soft: #19392f;
+  --color-negative: #f17d78;
+  --color-negative-soft: #432928;
+  --color-warning: #e1b45c;
+  --color-warning-soft: #40351f;
+  --color-gold: #d7b363;
+  --color-accent-text: #e2c16f;
+  --shadow-card: 0 12px 32px rgb(0 0 0 / 22%), 0 2px 6px rgb(0 0 0 / 12%);
+  --shadow-card-hover: 0 18px 42px rgb(0 0 0 / 30%), 0 4px 10px rgb(0 0 0 / 16%);
+  --shadow-control: 0 2px 5px rgb(0 0 0 / 18%);
+}

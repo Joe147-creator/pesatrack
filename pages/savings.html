@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1324">
+    <title>Savings — PesaTrack</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/forms.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/app-pages.css">
+    <script type="module" src="../js/modules/savings.js"></script>
+  </head>
+  <body>
+    <div class="app-shell" data-app-shell>
+      <main class="page-content" data-page-content>
+        <div class="page-heading">
+          <div><p class="eyebrow">Save with a purpose</p><h1>Savings goals</h1><p>Give your plans a target, a date, and steady progress.</p></div>
+          <button class="button" type="button" data-open-goal>New savings goal</button>
+        </div>
+        <div class="notice" data-page-message role="status" aria-live="polite" hidden></div>
+        <p class="notice" data-firebase-notice data-kind="warning" role="status" aria-live="polite" hidden></p>
+        <section class="goal-summary card" data-goal-summary></section>
+        <section class="goal-grid" data-goal-list aria-live="polite"></section>
+        <p class="empty-state card" data-goal-empty hidden>No savings goals yet. Create one for something that matters to you.</p>
+        <dialog class="modal" data-goal-dialog aria-labelledby="goal-dialog-title">
+          <form class="form modal__content" data-goal-form novalidate>
+            <div class="section-heading"><h2 id="goal-dialog-title" data-goal-dialog-title>New savings goal</h2><button class="icon-button" type="button" data-close-goal aria-label="Close">×</button></div>
+            <div class="notice" data-form-message role="alert" aria-live="polite" hidden></div>
+            <div class="field"><label class="field__label" for="goal-title">Goal name</label><input class="input" id="goal-title" name="title" maxlength="100" required><p class="field__error" data-error-for="title"></p></div>
+            <div class="form__row">
+              <div class="field"><label class="field__label" for="goal-target">Target amount (TZS)</label><input class="input" id="goal-target" name="targetAmount" type="number" min="0.01" step="any" required><p class="field__error" data-error-for="targetAmount"></p></div>
+              <div class="field"><label class="field__label" for="goal-date">Target date</label><input class="input" id="goal-date" name="targetDate" type="date" required><p class="field__error" data-error-for="targetDate"></p></div>
+            </div>
+            <div class="field"><label class="field__label" for="goal-notes">Notes (optional)</label><textarea class="textarea" id="goal-notes" name="notes" maxlength="500"></textarea></div>
+            <div class="form__actions"><button class="button button--secondary" type="button" data-close-goal>Cancel</button><button class="button" type="submit">Save goal</button></div>
+          </form>
+        </dialog>
+        <dialog class="modal" data-contribution-dialog aria-labelledby="contribution-dialog-title">
+          <form class="form modal__content" data-contribution-form novalidate>
+            <div class="section-heading"><h2 id="contribution-dialog-title">Add money to goal</h2><button class="icon-button" type="button" data-close-contribution aria-label="Close">×</button></div>
+            <div class="notice" data-form-message role="alert" aria-live="polite" hidden></div>
+            <div class="field"><label class="field__label" for="contribution-amount">Amount (TZS)</label><input class="input" id="contribution-amount" name="amount" type="number" min="0.01" step="any" required></div>
+            <div class="form__actions"><button class="button button--secondary" type="button" data-close-contribution>Cancel</button><button class="button" type="submit">Add contribution</button></div>
+          </form>
+        </dialog>
+      </main>
+    </div>
+  </body>
+</html>

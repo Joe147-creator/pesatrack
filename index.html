@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1324">
+    <meta name="description" content="Take control. Track every shilling with PesaTrack.">
+    <title>PesaTrack — Take Control. Track Every Shilling.</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script type="module" src="js/modules/auth-pages.js"></script>
+  </head>
+  <body data-page="home">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="PesaTrack home">
+        <span class="brand__mark" aria-hidden="true">P</span>
+        <span>PesaTrack</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="button button--quiet" href="login.html">Log in</a>
+        <a class="button" href="register.html">Create account</a>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Switch theme">Dark mode</button>
+      </nav>
+    </header>
+
+    <main class="landing-layout">
+      <section class="landing-copy" aria-labelledby="landing-title">
+        <p class="eyebrow">Take control. Track every shilling.</p>
+        <h1 id="landing-title">A clearer view of your money.</h1>
+        <p class="landing-copy__text">
+          Keep income, expenses, and monthly budgets together. Build everyday money habits with a simple view of where your shillings go.
+        </p>
+        <div class="landing-actions">
+          <a class="button" href="register.html">Get started</a>
+        </div>
+        <p class="notice" data-firebase-notice data-kind="warning" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <aside class="landing-panel" aria-label="PesaTrack features">
+        <h2>Money management, made practical</h2>
+        <div class="landing-panel__item">
+          <span class="landing-panel__icon" aria-hidden="true">＋</span>
+          <div>
+            <strong>Know what comes in</strong>
+            <p>Keep a record of income in one place.</p>
+          </div>
+        </div>
+        <div class="landing-panel__item">
+          <span class="landing-panel__icon" aria-hidden="true">−</span>
+          <div>
+            <strong>See what goes out</strong>
+            <p>Organize spending by category and payment method.</p>
+          </div>
+        </div>
+        <div class="landing-panel__item">
+          <span class="landing-panel__icon" aria-hidden="true">◎</span>
+          <div>
+            <strong>Plan with a budget</strong>
+            <p>Set monthly limits and keep an eye on progress.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-footer">PesaTrack · Personal finance, with clarity.</footer>
+  </body>
+</html>
