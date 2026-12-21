@@ -189,6 +189,8 @@ export function initializeBudgetsPage() {
 
     const submit = form.querySelector('[type="submit"]');
     submit.disabled = true;
+    submit.classList.add('button--loading');
+    submit.textContent = 'Saving…';
     formMessage.hidden = true;
     try {
       if (editingId) {
@@ -207,6 +209,8 @@ export function initializeBudgetsPage() {
       formMessage.hidden = false;
     } finally {
       submit.disabled = false;
+      submit.classList.remove('button--loading');
+      submit.textContent = editingId ? 'Save budget' : 'Save budget';
     }
   });
 

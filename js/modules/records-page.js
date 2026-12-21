@@ -229,6 +229,10 @@ export function initializeRecordsPage(type) {
     const submit = form.querySelector('[type="submit"]');
     submit.disabled = true;
     formMessage.hidden = true;
+    submit = form.querySelector('[type=\"submit\"]');
+    submit.disabled = true;
+    submit.classList.add('button--loading');
+    submit.textContent = 'Saving…';
     try {
       if (editingId) {
         await (isIncome ? updateIncome(userId, editingId, record) : updateExpense(userId, editingId, record));
@@ -246,6 +250,8 @@ export function initializeRecordsPage(type) {
       formMessage.hidden = false;
     } finally {
       submit.disabled = false;
+      submit.classList.remove('button--loading');
+      submit.textContent = editingId ? 'Save' : 'Save';
     }
   });
 

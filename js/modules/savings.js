@@ -163,6 +163,8 @@ export function initializeSavingsPage() {
 
     const submit = goalForm.querySelector('[type="submit"]');
     submit.disabled = true;
+    submit.classList.add('button--loading');
+    submit.textContent = 'Saving…';
     goalMessage.hidden = true;
     try {
       if (editingId) {
