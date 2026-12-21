@@ -70,10 +70,9 @@
 
 .sidebar__link[aria-current="page"] {
   color: var(--color-primary);
-  background: var(--color-sidebar-active);
+  background: rgba(16, 185, 129, 0.14);
   border-left-color: var(--color-primary);
-  font-weight: 700;
-  box-shadow: inset 3px 0 var(--color-primary), inset 0 0 0 1px rgb(5 150 105 / 35%);
+  font-weight: 600;
 }
 
 .sidebar__link:focus-visible {
