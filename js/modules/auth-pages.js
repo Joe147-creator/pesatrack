@@ -15,7 +15,7 @@ const themeStorageKey = 'pesatrack-theme';
 let authOperationInProgress = false;
 let registrationNeedsManualContinue = false;
 
-function setTheme(theme) {
+function setTheme(theme, dontSave = false) {
   const selectedTheme = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = selectedTheme;
 
@@ -26,25 +26,40 @@ function setTheme(theme) {
     button.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
   }
 
-  try {
-    window.localStorage.setItem(themeStorageKey, selectedTheme);
-  } catch (error) {
-    console.warn('Theme preference could not be saved in this browser.', error);
+  if (!dontSave) {
+    try {
+      window.localStorage.setItem(themeStorageKey, selectedTheme);
+    } catch (error) {
+      console.warn('Theme preference could not be saved in this browser.', error);
+    }
   }
 }
 
 function initializeTheme() {
+  // Synchronously set theme from localStorage immediately to prevent white flash
   let savedTheme = 'light';
   try {
     savedTheme = window.localStorage.getItem(themeStorageKey) || 'light';
   } catch (error) {
     console.warn('Theme preference could not be read in this browser.', error);
   }
+  setTheme(savedTheme, /* dontSave = */ true); // Already reading, don't save again
 
-  setTheme(savedTheme);
-  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
-    setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-  });
+  // Add a one-time listener that persists the theme after any user interaction
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  if (themeToggle) {
+    const persistTheme = () => {
+      const currentTheme = document.documentElement.dataset.theme;
+      try {
+        window.localStorage.setItem(themeStorageKey, currentTheme);
+      } catch (error) {
+        console.warn('Theme preference could not be saved.', error);
+      }
+      // Remove this listener after first user interaction
+      themeToggle.removeEventListener('click', persistTheme);
+    };
+    themeToggle.addEventListener('click', persistTheme);
+  }
 }
 
 function showMessage(element, message, kind = 'error') {

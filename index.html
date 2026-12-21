@@ -11,6 +11,19 @@
     <meta property="og:description" content="A clearer view of your money. Track income, expenses, and monthly budgets in one place.">
     <meta property="og:type" content="website">
     <title>PesaTrack — Take Control. Track Every Shilling.</title>
+<!-- Synchronous theme boot script: reads pesatrack_theme from localStorage
+    and sets data-theme immediately to prevent white flash on redirects -->
+    <script>
+      //<![CDATA[
+      (function() {
+        var theme = localStorage.getItem('pesatrack_theme');
+        if (theme === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+      //]]>
+    </script>
+    <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/auth.css">
@@ -37,7 +50,8 @@
           Keep income, expenses, and monthly budgets together. Build everyday money habits with a simple view of where your shillings go.
         </p>
         <div class="landing-actions">
-          <a class="button" href="register.html">Get started</a>
+          <a class="button button--primary" href="register.html">Get Started Free</a>
+          <a class="button button--secondary-outline" href="login.html">Sign in</a>
         </div>
         <p class="notice" data-firebase-notice data-kind="warning" role="status" aria-live="polite" hidden></p>
       </section>
