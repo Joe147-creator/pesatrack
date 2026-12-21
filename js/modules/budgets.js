@@ -11,6 +11,7 @@ import {
 } from '../services/phase3-budget-service.js';
 import { subscribeExpenses } from '../services/phase3-transaction-service.js';
 import { initializePageShell } from './page-shell.js';
+import { confirm } from './modal.js';
 
 function localMonth(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
@@ -237,9 +238,16 @@ export function initializeBudgetsPage() {
       return;
     }
 
-    if (!window.confirm(`Delete the ${budget.category} budget for ${budget.period}?`)) {
-      return;
-    }
+    const shouldDelete = await confirm({
+    title: 'Delete this budget?',
+    text: `Are you sure you want to delete the ${budget.category} budget for ${budget.period}?`,
+    kind: 'danger',
+    confirmText: 'Delete',
+    cancelText: 'Cancel'
+});
+if (!shouldDelete) {
+    return;
+}
     button.disabled = true;
     try {
       await deleteBudget(userId, budget.id);

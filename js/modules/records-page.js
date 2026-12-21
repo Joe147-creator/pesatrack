@@ -284,9 +284,16 @@ export function initializeRecordsPage(type) {
       return;
     }
 
-    if (!window.confirm(`Delete "${record.title}"? This cannot be undone.`)) {
-      return;
-    }
+    const shouldDelete = await confirm({
+    title: 'Delete this record?',
+    text: `Are you sure you want to delete "${record.title}"? This cannot be undone.`,
+    kind: 'danger',
+    confirmText: 'Delete',
+    cancelText: 'Cancel'
+});
+if (!shouldDelete) {
+    return;
+}
     button.disabled = true;
     try {
       await (isIncome ? deleteIncome(userId, record.id) : deleteExpense(userId, record.id));
