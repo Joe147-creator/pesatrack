@@ -163,6 +163,8 @@ export function initializeSavingsPage() {
 
     const submit = goalForm.querySelector('[type="submit"]');
     submit.disabled = true;
+    submit.classList.add('button--loading');
+    submit.textContent = 'Saving…';
     goalMessage.hidden = true;
     try {
       if (editingId) {
@@ -237,9 +239,16 @@ export function initializeSavingsPage() {
       document.querySelector('[data-goal-dialog-title]').textContent = 'Edit savings goal';
       goalDialog.showModal();
     } else {
-      if (!window.confirm(`Delete the "${goal.title}" savings goal? Contributions will no longer be tracked.`)) {
-        return;
-      }
+      const shouldDelete = await confirm({
+    title: 'Delete this savings goal?',
+    text: `Are you sure you want to delete "${goal.title}" savings goal? Contributions will no longer be tracked.`,
+    kind: 'danger',
+    confirmText: 'Delete',
+    cancelText: 'Cancel'
+});
+if (!shouldDelete) {
+    return;
+}
       button.disabled = true;
       try {
         await deleteSavingsGoal(userId, goal.id);

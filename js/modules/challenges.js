@@ -181,9 +181,16 @@ list.addEventListener('click', async (event) => {
     contributionDialog.showModal();
     return;
   }
-  if (!window.confirm(`Delete "${challenge.title}"? This will remove its challenge progress.`)) {
+  const shouldDelete = await confirm({
+    title: 'Delete this challenge?',
+    text: `Are you sure you want to delete "${challenge.title}"? This will remove its challenge progress.`,
+    kind: 'danger',
+    confirmText: 'Delete',
+    cancelText: 'Cancel'
+});
+if (!shouldDelete) {
     return;
-  }
+}
   button.disabled = true;
   try {
     await deleteSavingsChallenge(userId, challenge.id);

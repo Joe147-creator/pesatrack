@@ -2,7 +2,56 @@
 
 **Take Control. Track Every Shilling.**
 
+[![Open Graph Image](https://pesatrack.vercel.app/og-image.jpg)](https://pesatrack.com)
+
 PesaTrack is a browser-based personal expense and smart budget manager built with vanilla HTML5, CSS3, and ES modules. Authentication and per-user records use Firebase Authentication and Cloud Firestore. The default display currency is Tanzanian shillings (TZS).
+
+## ✨ Features
+
+- **Expense & Income Tracking** — Record and categorize transactions with TZS formatting
+- **Budgets** — Set monthly spending limits with progress visualizations and threshold alerts
+- **Savings Goals & Challenges** — Create goals, add contributions, track milestones (25%, 50%, 75%, 100%)
+- **Recurring Schedules** — Define repeating transactions; manually record due occurrences to prevent duplicates
+- **Analytics** — Daily, weekly, monthly, yearly periods; category filtering; CSV and PDF export
+- **Notifications** — Mark alerts read, filter unread, delete notifications
+- **Profile Management** — Avatar initials, profile picture upload/resize (JPEG, 256px max), display name/preferences
+- **Light/Dark Theme** — Toggle between themes using CSS variables
+- **Responsive Design** — Mobile-first layout that works across devices
+- **Role-Based Feature Flags** — FREE tier with all features unlocked; PRO features reserved for future premium upgrade
+
+## Tech Stack
+
+- **HTML5** — Semantic markup with accessible ARIA labels
+- **CSS3** — CSS variables for theming, responsive design, design system tokens
+- **Vanilla JavaScript** — ES modules, modular architecture
+- **Firebase** — Authentication, Cloud Firestore with security rules, Hosting
+
+## 🚀 Setup
+
+1. Open this folder in VS Code.
+2. Install the **Live Server** extension, then right-click `index.html` and choose **Open with Live Server**.
+3. Use the local HTTP URL (not `file://`). Firebase sign-in domains must include the host, such as `localhost`.
+4. Firebase configuration is in `js/firebase/firebase-config.js` — replace placeholders with your Firebase project values.
+5. Enable Email/Password and Google sign-in methods in Firebase Console, and add your development domain to Authorized domains.
+6. Create a Cloud Firestore database and publish rules/indexes.
+
+### Firebase Deployment
+
+```powershell
+npm install -g firebase-tools
+firebase login
+firebase use --add
+firebase deploy --only hosting
+```
+
+## 📦 v1.0 polish (Stage 8)
+
+- Added Open Graph (`og:title`, `og:description`, `og:type`) and meta tags (`description`, `theme-color`) to `index.html`, `login.html`, and `register.html` for proper social sharing.
+- Created `js/config/plans.js` with `FREE`/`PRO` tier constants and `USER_PLAN_DEFAULTS` for future onboarding flow.
+- Ensured Firestore user profile schema supports optional fields (`plan`, `planStatus`, `billingProvider`) with safe defaults.
+- Verified `js/modal.js` and `js/toast.js` are free of unused imports/warnings.
+- Updated README with comprehensive features, tech stack, setup instructions, and v1.0 polish highlights.
+- Fixed `description` meta tag formatting in `register.html`.
 
 ## Run locally
 

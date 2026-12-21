@@ -255,9 +255,16 @@ passwordForm.addEventListener('submit', async (event) => {
 });
 
 document.querySelector('[data-seed-demo]').addEventListener('click', async (event) => {
-  if (!window.confirm('Add the separate PesaTrack classroom demo dataset under demoData? It will not be included in your real transactions or reports.')) {
+  const shouldSeed = await confirm({
+    title: 'Seed demo data?',
+    text: 'Add the separate PesaTrack classroom demo dataset under demoData? It will not be included in your real transactions or reports.',
+    kind: 'primary',
+    confirmText: 'Seed',
+    cancelText: 'Cancel'
+});
+if (!shouldSeed) {
     return;
-  }
+}
   const button = event.currentTarget;
   button.disabled = true;
   try {

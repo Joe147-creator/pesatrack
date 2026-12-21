@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
 @import url("./variables.css");
 
 *,
@@ -25,6 +27,21 @@ body {
   letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   transition: background-color var(--transition-fast), color var(--transition-fast);
+  font-variant-numeric: tabular-nums;
+}
+
+/* TSh prefix styling - slightly smaller/lighter than numeric value */
+.value-with-unit {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.value-with-unit .prefix {
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  padding-right: var(--space-1);
 }
 
 button,
