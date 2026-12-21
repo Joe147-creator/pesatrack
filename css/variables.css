@@ -61,6 +61,13 @@
   --transition-fast: 160ms ease;
 }
 
+/* Tabular numerals for aligned currency digits – makes TZS amounts,
+   KPI cards, table cells, and budget numbers render with monospaced
+   digit widths so columns stay perfectly aligned. */
+body {
+  font-variant-numeric: tabular-nums;
+}
+
 [data-theme="dark"] {
   color-scheme: dark;
 
