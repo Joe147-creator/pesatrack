@@ -98,6 +98,7 @@
     border-color var(--transition-fast),
     color var(--transition-fast);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .icon-button:hover {
@@ -109,6 +110,7 @@
   display: none;
 }
 
+/* Theme toggle button in auth pages */
 .icon-button[data-theme-toggle] {
   padding: var(--space-1);
   flex-shrink: 0;
