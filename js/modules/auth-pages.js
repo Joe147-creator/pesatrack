@@ -45,18 +45,16 @@ function initializeTheme() {
   }
   setTheme(savedTheme, /* dontSave = */ true); // Already reading, don't save again
 
-  // Persist the theme choice after user interaction
+  // Toggle and persist the theme choice after user interaction
+  // Mirrors the same contract as page-shell.js applyTheme()
   const themeToggle = document.querySelector('[data-theme-toggle]');
   if (themeToggle) {
-    const persistTheme = () => {
+    const toggleTheme = () => {
       const currentTheme = document.documentElement.dataset.theme;
-      try {
-        window.localStorage.setItem(themeStorageKey, currentTheme);
-      } catch (error) {
-        console.warn('Theme preference could not be saved.', error);
-      }
+      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      setTheme(nextTheme);
     };
-    themeToggle.addEventListener('click', persistTheme);
+    themeToggle.addEventListener('click', toggleTheme);
   }
 }
 
@@ -329,6 +327,7 @@ function initializeGoogleSignIn() {
 initializeTheme();
 initializeFirebaseNotice();
 initializeAuthRedirects();
+initializeTheme();
 initializePasswordToggles();
 initializeGoogleSignIn();
 document.querySelector('[data-auth-form]')?.addEventListener('submit', submitForm);
