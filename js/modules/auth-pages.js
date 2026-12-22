@@ -45,7 +45,7 @@ function initializeTheme() {
   }
   setTheme(savedTheme, /* dontSave = */ true); // Already reading, don't save again
 
-  // Add a one-time listener that persists the theme after any user interaction
+  // Persist the theme choice after user interaction
   const themeToggle = document.querySelector('[data-theme-toggle]');
   if (themeToggle) {
     const persistTheme = () => {
@@ -55,8 +55,6 @@ function initializeTheme() {
       } catch (error) {
         console.warn('Theme preference could not be saved.', error);
       }
-      // Remove this listener after first user interaction
-      themeToggle.removeEventListener('click', persistTheme);
     };
     themeToggle.addEventListener('click', persistTheme);
   }
