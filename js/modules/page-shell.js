@@ -8,7 +8,7 @@ import {
   readCachedUserProfile
 } from '../utils/profile-cache.js';
 
-const themeKey = 'pesatrack-theme';
+const themeKey = 'pesatrack_theme';
 const profileChannelName = 'pesatrack-profile-updates';
 let profileChannel = null;
 let profileSyncInitialized = false;
@@ -130,6 +130,16 @@ function addPageContext(content, activePage) {
   heading.before(context);
 }
 
+function readSavedTheme() {
+  try {
+    const saved = window.localStorage.getItem(themeKey);
+    return saved === 'dark' || saved === 'light' ? saved : null;
+  } catch (error) {
+    console.warn('Theme preference could not be read.', error);
+    return null;
+  }
+}
+
 function applyTheme(theme) {
   const selected = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = selected;
@@ -149,7 +159,14 @@ function applyTheme(theme) {
 }
 
 export function applyUserTheme(theme) {
-  applyTheme(theme);
+  if (theme === 'dark' || theme === 'light') {
+    applyTheme(theme);
+    return;
+  }
+  const localTheme = readSavedTheme();
+  if (localTheme) {
+    applyTheme(localTheme);
+  }
 }
 
 export function updateUserProfileDisplay(user, photoSource = undefined) {
@@ -270,12 +287,7 @@ export function initializePageShell(activePage) {
   renderShell(mount, activePage);
   initializeProfileSync();
 
-  let savedTheme = 'light';
-  try {
-    savedTheme = window.localStorage.getItem(themeKey) || 'light';
-  } catch (error) {
-    console.warn('Theme preference could not be read.', error);
-  }
+  const savedTheme = readSavedTheme() || document.documentElement.dataset.theme || 'light';
   applyTheme(savedTheme);
 
   document.querySelector('[data-theme-toggle]').addEventListener('click', () => {
@@ -372,7 +384,21 @@ export function initializePageShell(activePage) {
           hasProfilePhotoOverride ? photoSource : undefined
         );
         saveDisplayPreferences(preferences);
-        applyTheme(preferences.theme);
+
+        const currentTheme = readSavedTheme();
+        const prefTheme = preferences?.theme;
+        if (prefTheme === 'dark' || prefTheme === 'light') {
+          // Respect a pre-login dark mode choice if the account has no saved theme yet
+          // or only override when the user explicitly chose a theme in Settings.
+          if (currentTheme === 'dark' && prefTheme === 'light' && !preferences?.hasExplicitTheme) {
+            applyTheme('dark');
+          } else {
+            applyTheme(prefTheme);
+          }
+        } else if (currentTheme) {
+          applyTheme(currentTheme);
+        }
+
         return preferences;
       } catch (error) {
         console.error('Unable to load account preferences.', error);
