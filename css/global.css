@@ -26,7 +26,6 @@ body {
   line-height: 1.5;
   letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
   font-variant-numeric: tabular-nums;
 }
 

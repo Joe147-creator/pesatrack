@@ -142,17 +142,27 @@ function readSavedTheme() {
 
 function applyTheme(theme) {
   const selected = theme === 'dark' ? 'dark' : 'light';
-  document.documentElement.dataset.theme = selected;
-  const button = document.querySelector('[data-theme-toggle]');
+  if (document.documentElement.dataset.theme !== selected) {
+    document.documentElement.dataset.theme = selected;
+  }
 
+  const button = document.querySelector('[data-theme-toggle]');
   if (button) {
     const next = selected === 'dark' ? 'light' : 'dark';
-    button.textContent = `${next === 'dark' ? 'Dark' : 'Light'} mode`;
-    button.setAttribute('aria-label', `Switch to ${next} mode`);
+    const label = `${next === 'dark' ? 'Dark' : 'Light'} mode`;
+    const ariaLabel = `Switch to ${next} mode`;
+    if (button.textContent !== label) {
+      button.textContent = label;
+    }
+    if (button.getAttribute('aria-label') !== ariaLabel) {
+      button.setAttribute('aria-label', ariaLabel);
+    }
   }
 
   try {
-    window.localStorage.setItem(themeKey, selected);
+    if (window.localStorage.getItem(themeKey) !== selected) {
+      window.localStorage.setItem(themeKey, selected);
+    }
   } catch (error) {
     console.warn('Theme preference could not be saved.', error);
   }
@@ -388,8 +398,6 @@ export function initializePageShell(activePage) {
         const currentTheme = readSavedTheme();
         const prefTheme = preferences?.theme;
         if (prefTheme === 'dark' || prefTheme === 'light') {
-          // Respect a pre-login dark mode choice if the account has no saved theme yet
-          // or only override when the user explicitly chose a theme in Settings.
           if (currentTheme === 'dark' && prefTheme === 'light' && !preferences?.hasExplicitTheme) {
             applyTheme('dark');
           } else {
