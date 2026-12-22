@@ -112,8 +112,22 @@
 
 /* Theme toggle button in auth pages */
 .icon-button[data-theme-toggle] {
-  padding: var(--space-1);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: auto;
+  min-width: max-content;
+  height: 36px;
+  padding: 0 12px;
+  white-space: nowrap;
   flex-shrink: 0;
+  border-radius: 8px;
+}
+
+.icon-button[data-theme-toggle] svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
 }
 
 .icon-button--menu {
