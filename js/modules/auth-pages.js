@@ -11,7 +11,7 @@ import { initializePasswordToggles } from './password-toggle.js';
 
 const dashboardUrl = 'pages/dashboard.html';
 const page = document.body.dataset.page;
-const themeStorageKey = 'pesatrack-theme';
+const themeStorageKey = 'pesatrack_theme';
 let authOperationInProgress = false;
 let registrationNeedsManualContinue = false;
 
@@ -327,7 +327,6 @@ function initializeGoogleSignIn() {
 initializeTheme();
 initializeFirebaseNotice();
 initializeAuthRedirects();
-initializeTheme();
 initializePasswordToggles();
 initializeGoogleSignIn();
 document.querySelector('[data-auth-form]')?.addEventListener('submit', submitForm);
