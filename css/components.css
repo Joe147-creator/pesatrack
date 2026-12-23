@@ -16,7 +16,8 @@
 .card__title {
   margin-bottom: var(--space-5);
   font-size: var(--font-size-lg);
-  font-weight: 650;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .button {
@@ -42,8 +43,9 @@
 
 .button:hover {
   background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
   text-decoration: none;
-  box-shadow: 0 5px 12px rgb(22 34 53 / 13%);
+  box-shadow: var(--shadow-card-hover);
   transform: translateY(-1px);
 }
 
@@ -56,6 +58,17 @@
 .button[aria-disabled="true"] {
   box-shadow: none;
   transform: none;
+}
+
+.button--primary {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.button--primary:hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
 }
 
 .button--secondary {
@@ -71,6 +84,18 @@
   box-shadow: var(--shadow-control);
 }
 
+.button--secondary-outline {
+  border-color: var(--color-border-strong);
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+.button--secondary-outline:hover {
+  border-color: var(--color-text);
+  background: var(--color-surface-muted);
+}
+
 .button--quiet {
   border-color: transparent;
   background: transparent;
@@ -83,6 +108,19 @@
   color: var(--color-text);
 }
 
+.button--danger {
+  border-color: color-mix(in srgb, var(--color-negative) 45%, transparent);
+  background: var(--color-negative-soft);
+  color: var(--color-negative);
+  box-shadow: none;
+}
+
+.button--danger:hover {
+  border-color: var(--color-negative);
+  background: var(--color-negative);
+  color: #ffffff;
+}
+
 .icon-button {
   display: inline-grid;
   width: 2.5rem;
@@ -93,12 +131,12 @@
   border-radius: var(--radius-md);
   background: transparent;
   color: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition:
     background-color var(--transition-fast),
     border-color var(--transition-fast),
     color var(--transition-fast);
-  white-space: nowrap;
-  flex-shrink: 0;
 }
 
 .icon-button:hover {
@@ -117,21 +155,17 @@
   gap: 0.5rem;
   width: auto;
   min-width: max-content;
-  height: 36px;
-  padding: 0 12px;
+  height: 2.25rem;
+  padding: 0 0.75rem;
   white-space: nowrap;
   flex-shrink: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .icon-button[data-theme-toggle] svg {
   flex-shrink: 0;
-  width: 16px;
-  height: 16px;
-}
-
-.icon-button--menu {
-  display: none;
+  width: 1rem;
+  height: 1rem;
 }
 
 .stat-grid {
@@ -149,8 +183,8 @@
 .stat-card::before {
   position: absolute;
   inset: 0 0 auto;
-  height: 1px;
-  background: var(--border-subtle);
+  height: 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 55%, transparent), transparent);
   content: "";
 }
 
@@ -166,8 +200,9 @@
   margin-bottom: var(--space-3);
   font-size: clamp(var(--font-size-lg), 2vw, var(--font-size-2xl));
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   line-height: 1.15;
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
@@ -175,29 +210,6 @@
   margin: 0;
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
-}
-
-/* Primary CTA button - emerald accent */
-.button--primary {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-.button--primary:hover {
-  background: var(--color-primary-hover);
-}
-
-/* Secondary outline button */
-.button--secondary-outline {
-  border-color: var(--color-text-muted);
-  background: transparent;
-  color: var(--color-text);
-}
-
-.button--secondary-outline:hover {
-  border-color: var(--color-text);
-  background: var(--color-surface-muted);
 }
 
 .text-positive {
@@ -215,26 +227,32 @@
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: var(--space-1) var(--space-2);
+  gap: var(--space-1);
+  padding: 0.2rem var(--space-2);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   background: var(--color-surface-muted);
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.3;
+  white-space: nowrap;
 }
 
 .badge--positive {
+  border-color: color-mix(in srgb, var(--color-positive) 35%, transparent);
   background: var(--color-positive-soft);
   color: var(--color-positive);
 }
 
 .badge--warning {
+  border-color: color-mix(in srgb, var(--color-warning) 40%, transparent);
   background: var(--color-warning-soft);
   color: var(--color-warning);
 }
 
 .badge--negative {
+  border-color: color-mix(in srgb, var(--color-negative) 38%, transparent);
   background: var(--color-negative-soft);
   color: var(--color-negative);
 }
@@ -250,7 +268,7 @@
   height: 100%;
   border-radius: inherit;
   background: var(--color-positive);
-  transition: width var(--transition-fast);
+  transition: width 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .progress__bar--warning {
@@ -291,5 +309,18 @@
 
   .card {
     padding: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .button,
+  .icon-button,
+  .progress__bar {
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
   }
 }

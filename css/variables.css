@@ -5,31 +5,31 @@
   --color-sidebar-hover: #111827;
   --color-sidebar-active: #10B981;
   --color-sidebar-text: #F5F7FA;
-  --color-sidebar-muted: #6B7A8C;
+  --color-sidebar-muted: #8B98A9;
 
-  --color-background: #F5F7FA;
+  --color-background: #F4F6F9;
   --color-surface: #FFFFFF;
-  --color-surface-muted: #F5F7FA;
-  --color-border: #E5E7EB;
-  --color-border-strong: #D1D5DB;
-  --border-subtle: #E5E7EB;
-  --color-text: #111822;
-  --color-text-muted: #6B7A8C;
-  --color-text-subtle: #9CA3AF;
+  --color-surface-muted: #EEF2F6;
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+  --border-subtle: #E2E8F0;
+  --color-text: #0F172A;
+  --color-text-muted: #526071;
+  --color-text-subtle: #7C8B9E;
 
   --color-primary: #059669;
-  --color-primary-hover: #10B981;
+  --color-primary-hover: #047857;
   --color-primary-soft: #ECFDF5;
-  --color-on-primary: #0F172A;
+  --color-on-primary: #FFFFFF;
   --color-positive: #059669;
   --color-positive-soft: #ECFDF5;
-  --color-negative: #EF4444;
-  --color-negative-soft: #FEE2E2;
-  --color-warning: #F59E0B;
+  --color-negative: #DC2626;
+  --color-negative-soft: #FEF2F2;
+  --color-warning: #B45309;
   --color-warning-soft: #FFFBEB;
-  --color-gold: #F59E0B;
-  --color-accent-text: #F59E0B;
-  --color-focus: #4a9cff;
+  --color-gold: #D97706;
+  --color-accent-text: #B45309;
+  --color-focus: #0284C7;
 
   --font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-size-xs: 0.75rem;
@@ -48,23 +48,25 @@
   --space-8: 2rem;
   --space-10: 2.5rem;
 
+  --radius-xs: 0.25rem;
   --radius-sm: 0.375rem;
   --radius-md: 0.75rem;
-  --radius-lg: 12px;
+  --radius-lg: 0.875rem;
   --radius-pill: 999px;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 10%), 0 1px 0 rgb(0 0 0 / 8%);
-  --shadow-card-hover: 0 4px 12px rgb(0 0 0 / 8%), 0 2px 4px rgb(0 0 0 / 6%);
-  --shadow-control: 0 1px 2px rgb(0 0 0 / 10%);
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 5%), 0 6px 18px rgb(15 23 42 / 4%);
+  --shadow-card-hover: 0 4px 12px rgb(15 23 42 / 8%), 0 12px 24px rgb(15 23 42 / 6%);
+  --shadow-control: 0 1px 2px rgb(15 23 42 / 6%);
+  --shimmer-highlight: rgb(255 255 255 / 45%);
 
   --sidebar-width: 16rem;
   --sidebar-collapsed-width: 5rem;
   --content-max-width: 90rem;
-  --transition-fast: 160ms ease;
+  --ad-slot-banner-h: 5.625rem;
+  --ad-slot-mobile-h: 6.25rem;
+  --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Tabular numerals for aligned currency digits – makes TZS amounts,
-   KPI cards, table cells, and budget numbers render with monospaced
-   digit widths so columns stay perfectly aligned. */
 body {
   font-variant-numeric: tabular-nums;
 }
@@ -74,63 +76,64 @@ body {
 
   --color-background: #090E14;
   --color-surface: #111822;
-  --color-surface-muted: #0E121A;
-  --color-border: #30363D;
-  --color-border-strong: #485563;
+  --color-surface-muted: #17202E;
+  --color-border: #263244;
+  --color-border-strong: #3B4B63;
+  --border-subtle: #263244;
   --color-text: #F5F7FA;
   --color-text-muted: #A5B4C2;
   --color-text-subtle: #8B95A6;
 
   --color-primary: #10B981;
-  --color-primary-hover: #059669;
-  --color-primary-soft: #0F172A;
-  --color-on-primary: #FFFFFF;
-  --color-positive: #10B981;
-  --color-positive-soft: #0F172A;
+  --color-primary-hover: #34D399;
+  --color-primary-soft: rgb(16 185 129 / 14%);
+  --color-on-primary: #06281E;
+  --color-positive: #34D399;
+  --color-positive-soft: rgb(16 185 129 / 14%);
   --color-negative: #F87171;
-  --color-negative-soft: #261818;
-  --color-warning: #F59E0B;
-  --color-warning-soft: #261818;
+  --color-negative-soft: rgb(248 113 113 / 14%);
+  --color-warning: #FBBF24;
+  --color-warning-soft: rgb(245 158 11 / 14%);
   --color-gold: #F59E0B;
-  --color-accent-text: #F59E0B;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 8%), 0 1px 0 rgb(0 0 0 / 12%);
-  --shadow-card-hover: 0 4px 12px rgb(0 0 0 / 12%), 0 2px 4px rgb(0 0 0 / 8%);
-  --shadow-control: 0 1px 2px rgb(0 0 0 / 15%);
+  --color-accent-text: #FBBF24;
+  --color-focus: #38BDF8;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 28%), 0 10px 24px rgb(0 0 0 / 22%);
+  --shadow-card-hover: 0 6px 18px rgb(0 0 0 / 34%), 0 14px 28px rgb(0 0 0 / 26%);
+  --shadow-control: 0 1px 2px rgb(0 0 0 / 30%);
+  --shimmer-highlight: rgb(255 255 255 / 8%);
 }
 
 /* ------------------------------
    Skeleton shimmer loaders
-   Uses CSS variables for theming
    ------------------------------ */
 .skeleton {
   background: var(--color-surface-muted);
-  animation: shimmer 2s ease-in-out infinite forwards;
+  animation: shimmer 1.8s ease-in-out infinite;
 }
 
 @keyframes shimmer {
-  0% {
+  0%,
+  100% {
     background-color: var(--color-surface-muted);
   }
   50% {
-    background-color: var(--color-surface);
-  }
-  100% {
-    background-color: var(--color-surface-muted);
+    background-color: var(--color-border);
   }
 }
 
 .skeleton-text {
   display: inline-block;
   width: 100%;
-  height: 1.2em;
-  margin-bottom: 0.5em;
+  height: 1.15em;
+  margin-bottom: var(--space-2);
   border-radius: var(--radius-sm);
 }
 
 .skeleton-text-line {
   width: 70%;
   height: 1em;
-  margin-bottom: 0.3em;
+  margin-bottom: var(--space-1);
   border-radius: var(--radius-xs);
 }
 
@@ -141,7 +144,7 @@ body {
 .skeleton-circle {
   width: 2rem;
   height: 2rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 /* KPI card skeleton */
@@ -151,18 +154,24 @@ body {
 }
 
 .card__skeleton::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 20%), transparent);
+  background: linear-gradient(90deg, transparent, var(--shimmer-highlight), transparent);
   transform: translateX(-100%);
-  animation: shimmer 1.5s ease-in-out infinite;
+  animation: shimmer-sweep 1.6s ease-in-out infinite;
+}
+
+@keyframes shimmer-sweep {
+  to {
+    transform: translateX(100%);
+  }
 }
 
 /* Table row skeleton */
 .table-skeleton tr {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
   gap: var(--space-3);
   align-items: center;
   padding: var(--space-3) var(--space-4);
@@ -176,19 +185,20 @@ body {
 
 /* Chart container skeleton */
 .chart-skeleton {
-  aspect-ratio: 16/9;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
   background: var(--color-surface-muted);
   border-radius: var(--radius-lg);
-  position: relative;
 }
 
 .chart-skeleton::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
-  background: var(--color-surface);
-  border-radius: inherit;
-  animation: shimmer 2s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, var(--shimmer-highlight), transparent);
+  transform: translateX(-100%);
+  animation: shimmer-sweep 1.8s ease-in-out infinite;
 }
 
 /* Empty state */
@@ -205,6 +215,7 @@ body {
   border-radius: var(--radius-pill);
   display: grid;
   place-items: center;
+  background: var(--color-surface-muted);
   color: var(--color-text-muted);
   font-size: var(--font-size-lg);
   font-weight: 700;
@@ -212,8 +223,9 @@ body {
 
 .empty-state__title {
   margin-bottom: var(--space-2);
-  color: var(--color-text-muted);
+  color: var(--color-text);
   font-size: var(--font-size-sm);
+  font-weight: 600;
 }
 
 .empty-state__action .button {
@@ -227,32 +239,41 @@ body {
 }
 
 .button--loading::after {
-  content: '';
+  content: "";
   position: absolute;
   right: var(--space-3);
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.125rem;
+  height: 1.125rem;
   border: 2px solid currentColor;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   border-top-color: transparent;
-  animation: spin 0.8s linear infinite;
+  animation: spin 0.75s linear infinite;
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .skeleton {
+  .skeleton,
+  .card__skeleton::after,
+  .chart-skeleton::after,
+  .button--loading::after {
     animation: none;
+    transform: none;
+  }
+
+  .skeleton {
     background-color: var(--color-surface-muted);
   }
 }
 
 /* Focus-visible outlines using design tokens */
 :focus-visible {
-  outline: 3px solid var(--color-focus, #4a9cff);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -270,15 +291,17 @@ body {
 }
 
 .skip-link:focus-visible {
-  left: var(--space-4, 1rem);
-  top: var(--space-4, 1rem);
+  left: var(--space-4);
+  top: var(--space-4);
   width: auto;
   height: auto;
   padding: var(--space-3) var(--space-4);
-  background: var(--color-surface, #ffffff);
-  border: 1px solid var(--color-focus, #4a9cff);
-  border-radius: var(--radius-md, 0.75rem);
-  color: var(--color-text, #172438);
+  background: var(--color-surface);
+  border: 1px solid var(--color-focus);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  box-shadow: var(--shadow-card-hover);
   z-index: 1001;
-  font-size: var(--font-size-sm, 0.875rem);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
 }

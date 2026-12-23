@@ -28,50 +28,52 @@
   </head>
   <body>
 <script>try{if(localStorage.getItem('pesatrack_sidebar')==='collapsed')document.body.classList.add('sidebar-collapsed')}catch(e){}</script>
-    <div class="app-shell" data-app-shell>
-    <aside class="sidebar" id="app-sidebar" aria-label="Main navigation">
-      <a class="sidebar__brand" href="dashboard.html" aria-label="PesaTrack dashboard">
-        <span class="sidebar__brand-mark" aria-hidden="true">P</span>
-        <span class="sidebar__brand-name">PesaTrack</span>
-      </a>
-      <nav class="sidebar__nav"><a class="sidebar__link" href="dashboard.html"><span class="sidebar__link-icon" aria-hidden="true">▦</span><span class="sidebar__link-label">Dashboard</span></a><a class="sidebar__link" href="income.html"><span class="sidebar__link-icon" aria-hidden="true">+</span><span class="sidebar__link-label">Income</span></a><a class="sidebar__link" href="expenses.html"><span class="sidebar__link-icon" aria-hidden="true">−</span><span class="sidebar__link-label">Expenses</span></a><a class="sidebar__link" href="transactions.html"><span class="sidebar__link-icon" aria-hidden="true">≡</span><span class="sidebar__link-label">Transactions</span></a><a class="sidebar__link" href="analytics.html"><span class="sidebar__link-icon" aria-hidden="true">▤</span><span class="sidebar__link-label">Analytics</span></a><a class="sidebar__link" href="calendar.html"><span class="sidebar__link-icon" aria-hidden="true">▦</span><span class="sidebar__link-label">Calendar</span></a><a class="sidebar__link" href="recurring.html"><span class="sidebar__link-icon" aria-hidden="true">↻</span><span class="sidebar__link-label">Recurring</span></a><a class="sidebar__link" href="budgets.html"><span class="sidebar__link-icon" aria-hidden="true">◷</span><span class="sidebar__link-label">Budgets</span></a><a class="sidebar__link" href="savings.html"><span class="sidebar__link-icon" aria-hidden="true">◎</span><span class="sidebar__link-label">Savings</span></a><a class="sidebar__link" href="challenges.html"><span class="sidebar__link-icon" aria-hidden="true">◇</span><span class="sidebar__link-label">Challenges</span></a><a class="sidebar__link" href="notifications.html"><span class="sidebar__link-icon" aria-hidden="true">♧</span><span class="sidebar__link-label">Notifications</span></a><a class="sidebar__link" href="settings.html" aria-current="page"><span class="sidebar__link-icon" aria-hidden="true">⚙</span><span class="sidebar__link-label">Settings</span></a></nav>
-      <div class="sidebar__footer">
-        <div class="sidebar__profile">
-          <span class="user-avatar" aria-hidden="true">
-            <img data-user-avatar-image alt="" hidden>
-            <span data-user-avatar-fallback>P</span>
-          </span>
-          <span class="sidebar__profile-details">
-            <span class="sidebar__profile-name" data-sidebar-user-name></span>
-            <span class="sidebar__profile-email" data-sidebar-user-email></span>
-          </span>
-        </div>
-        <button class="sidebar__link" type="button" data-sign-out>
-          <span class="sidebar__link-icon" aria-hidden="true">↪</span>
-          <span class="sidebar__link-label">Sign out</span>
-        </button>
-      </div>
-    </aside>
-    <button class="sidebar-backdrop" type="button" data-sidebar-backdrop aria-label="Close navigation"></button>
-    <div class="app-main">
-      <header class="app-header">
-        <div class="cluster">
-          <button class="icon-button icon-button--menu" type="button" data-sidebar-toggle aria-controls="app-sidebar" aria-expanded="false" aria-label="Open navigation">☰</button>
-          <span class="app-header__user">
+<div class="app-shell" data-app-shell>
+
+      <aside class="sidebar" id="app-sidebar" aria-label="Main navigation">
+        <a class="sidebar__brand" href="dashboard.html" aria-label="PesaTrack dashboard">
+          <span class="sidebar__brand-mark" aria-hidden="true">P</span>
+          <span class="sidebar__brand-name">PesaTrack</span>
+        </a>
+        <nav class="sidebar__nav"><a class="sidebar__link" href="dashboard.html"><span class="sidebar__link-icon" aria-hidden="true">▦</span><span class="sidebar__link-label">Dashboard</span></a><a class="sidebar__link" href="income.html"><span class="sidebar__link-icon" aria-hidden="true">+</span><span class="sidebar__link-label">Income</span></a><a class="sidebar__link" href="expenses.html"><span class="sidebar__link-icon" aria-hidden="true">−</span><span class="sidebar__link-label">Expenses</span></a><a class="sidebar__link" href="transactions.html"><span class="sidebar__link-icon" aria-hidden="true">≡</span><span class="sidebar__link-label">Transactions</span></a><a class="sidebar__link" href="analytics.html"><span class="sidebar__link-icon" aria-hidden="true">▤</span><span class="sidebar__link-label">Analytics</span></a><a class="sidebar__link" href="calendar.html"><span class="sidebar__link-icon" aria-hidden="true">▦</span><span class="sidebar__link-label">Calendar</span></a><a class="sidebar__link" href="recurring.html"><span class="sidebar__link-icon" aria-hidden="true">↻</span><span class="sidebar__link-label">Recurring</span></a><a class="sidebar__link" href="budgets.html"><span class="sidebar__link-icon" aria-hidden="true">◷</span><span class="sidebar__link-label">Budgets</span></a><a class="sidebar__link" href="savings.html"><span class="sidebar__link-icon" aria-hidden="true">◎</span><span class="sidebar__link-label">Savings</span></a><a class="sidebar__link" href="challenges.html"><span class="sidebar__link-icon" aria-hidden="true">◇</span><span class="sidebar__link-label">Challenges</span></a><a class="sidebar__link" href="notifications.html"><span class="sidebar__link-icon" aria-hidden="true">♧</span><span class="sidebar__link-label">Notifications</span></a><a class="sidebar__link" href="settings.html" aria-current="page"><span class="sidebar__link-icon" aria-hidden="true">⚙</span><span class="sidebar__link-label">Settings</span></a></nav>
+        <div class="sidebar__footer">
+          <div class="sidebar__profile">
             <span class="user-avatar" aria-hidden="true">
               <img data-user-avatar-image alt="" hidden>
               <span data-user-avatar-fallback>P</span>
             </span>
-            <span class="app-header__greeting" data-user-name></span>
-          </span>
+            <span class="sidebar__profile-details">
+              <span class="sidebar__profile-name" data-sidebar-user-name></span>
+              <span class="sidebar__profile-email" data-sidebar-user-email></span>
+            </span>
+          </div>
+          <button class="sidebar__link" type="button" data-sign-out>
+            <span class="sidebar__link-icon" aria-hidden="true">↪</span>
+            <span class="sidebar__link-label">Sign out</span>
+          </button>
         </div>
-        <div class="app-header__actions">
-          <button class="icon-button" type="button" data-sidebar-collapse aria-label="Collapse navigation" title="Collapse navigation">⇤</button>
-          <button class="button button--secondary" type="button" data-theme-toggle>Dark mode</button>
-        </div>
-      </header>
-    
-      <main class="page-content" data-page-content>
+      </aside>
+      <button class="sidebar-backdrop" type="button" data-sidebar-backdrop aria-label="Close navigation"></button>
+      <div class="app-main">
+        <header class="app-header">
+          <div class="cluster">
+            <button class="icon-button icon-button--menu" type="button" data-sidebar-toggle aria-controls="app-sidebar" aria-expanded="false" aria-label="Open navigation">☰</button>
+            <span class="app-header__user">
+              <span class="user-avatar" aria-hidden="true">
+                <img data-user-avatar-image alt="" hidden>
+                <span data-user-avatar-fallback>P</span>
+              </span>
+              <span class="app-header__greeting" data-user-name></span>
+            </span>
+          </div>
+          <div class="app-header__actions">
+            <button class="icon-button" type="button" data-sidebar-collapse aria-label="Collapse navigation" title="Collapse navigation">⇤</button>
+            <button class="button button--secondary" type="button" data-theme-toggle>Dark mode</button>
+          </div>
+        </header>
+      
+  <div class="app-main">
+    <main class="page-content" data-page-content>
         <div class="page-context"><nav class="page-context__breadcrumb" aria-label="Breadcrumb"><a href="dashboard.html">Dashboard</a><span aria-hidden="true">/</span><span aria-current="page">Settings</span></nav><a class="button page-context__back" href="dashboard.html">← Back to Dashboard</a></div>
 <div class="page-heading"><div><p class="eyebrow">Your account</p><h1>Settings</h1><p>Manage your profile, display preferences, and account access.</p></div></div>
         <div class="notice" data-page-message role="status" aria-live="polite" hidden></div>
@@ -153,8 +155,10 @@
             <button class="button button--quiet" type="button" data-settings-sign-out>Sign out</button>
           </section>
         </div>
-      </main>
+      
+<section class="ad-slot" data-ad-slot="settings-footer" aria-label="Sponsored" hidden><span class="ad-slot__label">Sponsored</span><div class="ad-slot__body"></div></section>
+</main>
+  </div>
 </div>
-    </div>
   </body>
 </html>

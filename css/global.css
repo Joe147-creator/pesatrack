@@ -1,6 +1,4 @@
-
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
-
 @import url("./variables.css");
 
 *,
@@ -14,11 +12,12 @@ html {
   min-height: 100%;
   background: var(--color-background);
   scroll-behavior: smooth;
+  text-size-adjust: 100%;
 }
 
 body {
   min-width: 320px;
-  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background: var(--color-background);
   color: var(--color-text);
@@ -27,18 +26,20 @@ body {
   line-height: 1.5;
   letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   font-variant-numeric: tabular-nums;
 }
 
-/* TSh prefix styling - slightly smaller/lighter than numeric value */
+/* TSh prefix styling - balanced slightly smaller than the numeric value */
 .value-with-unit {
   display: inline-flex;
   align-items: baseline;
+  gap: 0.25ch;
 }
 
 .value-with-unit .prefix {
-  font-size: 0.85em;
-  font-weight: 400;
+  font-size: 0.78em;
+  font-weight: 600;
   color: var(--color-text-muted);
   white-space: nowrap;
   padding-right: var(--space-1);
@@ -70,6 +71,7 @@ button:disabled {
 a {
   color: var(--color-primary);
   text-decoration: none;
+  text-underline-offset: 0.18em;
   transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
 }
 
@@ -102,18 +104,18 @@ h4 {
 h1 {
   font-size: clamp(var(--font-size-2xl), 2.5vw, 2.35rem);
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
 }
 
 h2 {
   font-size: var(--font-size-xl);
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.025em;
 }
 
 h3 {
   font-size: var(--font-size-lg);
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.015em;
 }
 
@@ -123,7 +125,8 @@ h3 {
 }
 
 ::selection {
-  background: rgb(23 107 85 / 18%);
+  background: color-mix(in srgb, var(--color-primary) 22%, transparent);
+  color: var(--color-text);
 }
 
 .notice {
@@ -133,22 +136,24 @@ h3 {
   background: var(--color-surface-muted);
   color: var(--color-text);
   font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: 1.45;
 }
 
 .notice[data-kind="warning"] {
-  border-color: var(--color-gold);
+  border-color: color-mix(in srgb, var(--color-gold) 55%, var(--color-border));
   background: var(--color-warning-soft);
   color: var(--color-warning);
 }
 
 .notice[data-kind="error"] {
-  border-color: var(--color-negative);
+  border-color: color-mix(in srgb, var(--color-negative) 50%, var(--color-border));
   background: var(--color-negative-soft);
   color: var(--color-negative);
 }
 
 .notice[data-kind="success"] {
-  border-color: var(--color-positive);
+  border-color: color-mix(in srgb, var(--color-positive) 50%, var(--color-border));
   background: var(--color-positive-soft);
   color: var(--color-positive);
 }

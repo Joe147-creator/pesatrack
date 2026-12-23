@@ -9,11 +9,14 @@ import {
 } from '../utils/profile-cache.js';
 
 const themeKey = 'pesatrack_theme';
+const sidebarKey = 'pesatrack_sidebar';
 const profileChannelName = 'pesatrack-profile-updates';
+const adsEnabled = false; // Flip to true only after ad-network approval + script load
 let profileChannel = null;
 let profileSyncInitialized = false;
 let activeProfileUserId = '';
 let activeProfileUser = null;
+
 const navigation = [
   { id: 'dashboard', label: 'Dashboard', href: 'dashboard.html', icon: '▦' },
   { id: 'income', label: 'Income', href: 'income.html', icon: '+' },
@@ -30,61 +33,69 @@ const navigation = [
 ];
 
 function renderShell(mount, activePage) {
-  const links = navigation.map(({ id, label, href, icon }) => (
-    `<a class="sidebar__link" href="${href}"${id === activePage ? ' aria-current="page"' : ''}>`
-      + `<span class="sidebar__link-icon" aria-hidden="true">${icon}</span>`
-      + `<span class="sidebar__link-label">${label}</span></a>`
-  )).join('');
+  const hasStaticShell =
+    Boolean(mount.querySelector('.sidebar')) && Boolean(mount.querySelector('.app-header'));
 
-  mount.classList.add('app-shell');
-  mount.insertAdjacentHTML('afterbegin', `
-    <aside class="sidebar" id="app-sidebar" aria-label="Main navigation">
-      <a class="sidebar__brand" href="dashboard.html" aria-label="PesaTrack dashboard">
-        <span class="sidebar__brand-mark" aria-hidden="true">P</span>
-        <span class="sidebar__brand-name">PesaTrack</span>
-      </a>
-      <nav class="sidebar__nav">${links}</nav>
-      <div class="sidebar__footer">
-        <div class="sidebar__profile">
-          <span class="user-avatar" aria-hidden="true">
-            <img data-user-avatar-image alt="" hidden>
-            <span data-user-avatar-fallback>P</span>
-          </span>
-          <span class="sidebar__profile-details">
-            <span class="sidebar__profile-name" data-sidebar-user-name></span>
-            <span class="sidebar__profile-email" data-sidebar-user-email></span>
-          </span>
-        </div>
-        <button class="sidebar__link" type="button" data-sign-out>
-          <span class="sidebar__link-icon" aria-hidden="true">↪</span>
-          <span class="sidebar__link-label">Sign out</span>
-        </button>
-      </div>
-    </aside>
-    <button class="sidebar-backdrop" type="button" data-sidebar-backdrop aria-label="Close navigation"></button>
-    <div class="app-main">
-      <header class="app-header">
-        <div class="cluster">
-          <button class="icon-button icon-button--menu" type="button" data-sidebar-toggle aria-controls="app-sidebar" aria-expanded="false" aria-label="Open navigation">☰</button>
-          <span class="app-header__user">
+  if (!hasStaticShell) {
+    const links = navigation.map(({ id, label, href, icon }) => (
+      `<a class="sidebar__link" href="${href}"${id === activePage ? ' aria-current="page"' : ''}>`
+        + `<span class="sidebar__link-icon" aria-hidden="true">${icon}</span>`
+        + `<span class="sidebar__link-label">${label}</span></a>`
+    )).join('');
+
+    mount.classList.add('app-shell');
+    mount.insertAdjacentHTML('afterbegin', `
+      <aside class="sidebar" id="app-sidebar" aria-label="Main navigation">
+        <a class="sidebar__brand" href="dashboard.html" aria-label="PesaTrack dashboard">
+          <span class="sidebar__brand-mark" aria-hidden="true">P</span>
+          <span class="sidebar__brand-name">PesaTrack</span>
+        </a>
+        <nav class="sidebar__nav">${links}</nav>
+        <div class="sidebar__footer">
+          <div class="sidebar__profile">
             <span class="user-avatar" aria-hidden="true">
               <img data-user-avatar-image alt="" hidden>
               <span data-user-avatar-fallback>P</span>
             </span>
-            <span class="app-header__greeting" data-user-name></span>
-          </span>
+            <span class="sidebar__profile-details">
+              <span class="sidebar__profile-name" data-sidebar-user-name></span>
+              <span class="sidebar__profile-email" data-sidebar-user-email></span>
+            </span>
+          </div>
+          <button class="sidebar__link" type="button" data-sign-out>
+            <span class="sidebar__link-icon" aria-hidden="true">↪</span>
+            <span class="sidebar__link-label">Sign out</span>
+          </button>
         </div>
-        <div class="app-header__actions">
-          <button class="icon-button" type="button" data-sidebar-collapse aria-label="Collapse navigation" title="Collapse navigation">⇤</button>
-          <button class="button button--secondary" type="button" data-theme-toggle>Dark mode</button>
-        </div>
-      </header>
-    </div>
-  `);
+      </aside>
+      <button class="sidebar-backdrop" type="button" data-sidebar-backdrop aria-label="Close navigation"></button>
+      <div class="app-main">
+        <header class="app-header">
+          <div class="cluster">
+            <button class="icon-button icon-button--menu" type="button" data-sidebar-toggle aria-controls="app-sidebar" aria-expanded="false" aria-label="Open navigation">☰</button>
+            <span class="app-header__user">
+              <span class="user-avatar" aria-hidden="true">
+                <img data-user-avatar-image alt="" hidden>
+                <span data-user-avatar-fallback>P</span>
+              </span>
+              <span class="app-header__greeting" data-user-name></span>
+            </span>
+          </div>
+          <div class="app-header__actions">
+            <button class="icon-button" type="button" data-sidebar-collapse aria-label="Collapse navigation" title="Collapse navigation">⇤</button>
+            <button class="button button--secondary" type="button" data-theme-toggle>Dark mode</button>
+          </div>
+        </header>
+      </div>
+    `);
+  }
 
   const content = mount.querySelector('[data-page-content]');
-  if (content) {
-    mount.querySelector('.app-main').append(content);
+  const main = mount.querySelector('.app-main');
+  if (content && main && content.parentElement !== main) {
+    main.append(content);
+  }
+  if (content && !content.querySelector('.page-context')) {
     addPageContext(content, activePage);
   }
 }
@@ -130,6 +141,19 @@ function addPageContext(content, activePage) {
   heading.before(context);
 }
 
+export function applyAdPlanGating(plan = 'free') {
+  const slots = document.querySelectorAll('[data-ad-slot]');
+  if (!slots.length) {
+    return;
+  }
+  const active = adsEnabled && plan === 'free';
+  slots.forEach((slot) => {
+    slot.hidden = !active;
+    slot.setAttribute('aria-hidden', String(!active));
+    slot.dataset.adState = active ? 'reserved' : 'hidden';
+  });
+}
+
 function readSavedTheme() {
   try {
     const saved = window.localStorage.getItem(themeKey);
@@ -137,6 +161,22 @@ function readSavedTheme() {
   } catch (error) {
     console.warn('Theme preference could not be read.', error);
     return null;
+  }
+}
+
+function readSavedSidebarState() {
+  try {
+    return window.localStorage.getItem(sidebarKey) === 'collapsed';
+  } catch (error) {
+    return false;
+  }
+}
+
+function saveSidebarState(collapsed) {
+  try {
+    window.localStorage.setItem(sidebarKey, collapsed ? 'collapsed' : 'expanded');
+  } catch (error) {
+    console.warn('Sidebar state could not be saved.', error);
   }
 }
 
@@ -184,26 +224,31 @@ export function updateUserProfileDisplay(user, photoSource = undefined) {
   const fallback = displayName.trim().charAt(0).toUpperCase() || 'P';
   const photoURL = photoSource === undefined ? user?.photoURL || '' : photoSource || '';
 
-  document.querySelector('[data-user-name]').textContent = displayName;
-  document.querySelector('[data-sidebar-user-name]').textContent = displayName;
-  document.querySelector('[data-sidebar-user-email]').textContent = user?.email || '';
+  const headerName = document.querySelector('[data-user-name]');
+  const sidebarName = document.querySelector('[data-sidebar-user-name]');
+  const sidebarEmail = document.querySelector('[data-sidebar-user-email]');
+  if (headerName) headerName.textContent = displayName;
+  if (sidebarName) sidebarName.textContent = displayName;
+  if (sidebarEmail) sidebarEmail.textContent = user?.email || '';
 
   document.querySelectorAll('[data-user-avatar-image]').forEach((image) => {
-    const placeholder = image.parentElement.querySelector('[data-user-avatar-fallback]');
-    placeholder.textContent = fallback;
+    const placeholder = image.parentElement?.querySelector('[data-user-avatar-fallback]');
+    if (placeholder) {
+      placeholder.textContent = fallback;
+    }
     image.onerror = () => {
       if (image.getAttribute('src') !== photoURL) {
         return;
       }
       image.hidden = true;
-      placeholder.hidden = false;
+      if (placeholder) placeholder.hidden = false;
     };
     image.onload = () => {
       if (image.getAttribute('src') !== photoURL) {
         return;
       }
       image.hidden = false;
-      placeholder.hidden = true;
+      if (placeholder) placeholder.hidden = true;
     };
 
     if (photoURL) {
@@ -211,7 +256,7 @@ export function updateUserProfileDisplay(user, photoSource = undefined) {
     } else {
       image.removeAttribute('src');
       image.hidden = true;
-      placeholder.hidden = false;
+      if (placeholder) placeholder.hidden = false;
     }
   });
 }
@@ -295,46 +340,60 @@ export function initializePageShell(activePage) {
   }
 
   renderShell(mount, activePage);
+  applyAdPlanGating('free');
   initializeProfileSync();
 
   const savedTheme = readSavedTheme() || document.documentElement.dataset.theme || 'light';
   applyTheme(savedTheme);
 
-  document.querySelector('[data-theme-toggle]').addEventListener('click', () => {
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  themeToggle?.addEventListener('click', () => {
     applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
   });
 
   const sidebar = document.querySelector('.sidebar');
   const toggle = document.querySelector('[data-sidebar-toggle]');
   const backdrop = document.querySelector('[data-sidebar-backdrop]');
+  const collapseButton = document.querySelector('[data-sidebar-collapse]');
   const signOutButton = document.querySelector('[data-sign-out]');
-  signOutButton.disabled = !isFirebaseConfigured();
+
+  if (readSavedSidebarState()) {
+    document.body.classList.add('sidebar-collapsed');
+  }
+
+  if (signOutButton) {
+    signOutButton.disabled = !isFirebaseConfigured();
+  }
+
   const setDrawerOpen = (open) => {
-    sidebar.classList.toggle('is-open', open);
-    backdrop.classList.toggle('is-visible', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    sidebar?.classList.toggle('is-open', open);
+    backdrop?.classList.toggle('is-visible', open);
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   };
 
-  toggle.addEventListener('click', () => {
+  const toggleCollapse = () => {
+    const collapsed = document.body.classList.toggle('sidebar-collapsed');
+    saveSidebarState(collapsed);
+  };
+
+  toggle?.addEventListener('click', () => {
     if (window.matchMedia('(max-width: 767px)').matches) {
-      setDrawerOpen(!sidebar.classList.contains('is-open'));
+      setDrawerOpen(!sidebar?.classList.contains('is-open'));
       return;
     }
-
-    document.body.classList.toggle('sidebar-collapsed');
+    toggleCollapse();
   });
-  backdrop.addEventListener('click', () => setDrawerOpen(false));
+
+  backdrop?.addEventListener('click', () => setDrawerOpen(false));
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       setDrawerOpen(false);
     }
   });
-  document.querySelector('[data-sidebar-collapse]').addEventListener('click', () => {
-    document.body.classList.toggle('sidebar-collapsed');
-  });
+  collapseButton?.addEventListener('click', toggleCollapse);
 
-  signOutButton.addEventListener('click', async () => {
+  signOutButton?.addEventListener('click', async () => {
     signOutButton.disabled = true;
     try {
       await signOut();
@@ -394,6 +453,7 @@ export function initializePageShell(activePage) {
           hasProfilePhotoOverride ? photoSource : undefined
         );
         saveDisplayPreferences(preferences);
+        applyAdPlanGating(preferences?.plan || 'free');
 
         const currentTheme = readSavedTheme();
         const prefTheme = preferences?.theme;
