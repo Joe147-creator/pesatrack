@@ -1,6 +1,7 @@
 import { signOut } from '../firebase/auth.js';
 import { isFirebaseConfigured } from '../firebase/firebase-config.js';
 import { getUserSettingsAndProfile } from '../services/preferences-service.js';
+import { initAdSlots } from './ad-loader.js';
 import { saveDisplayPreferences } from '../utils/display-preferences.js';
 import {
   cacheUserProfile,
@@ -341,6 +342,7 @@ export function initializePageShell(activePage) {
 
   renderShell(mount, activePage);
   applyAdPlanGating('free');
+  initAdSlots({ plan: 'free' });
   initializeProfileSync();
 
   const savedTheme = readSavedTheme() || document.documentElement.dataset.theme || 'light';
@@ -454,6 +456,7 @@ export function initializePageShell(activePage) {
         );
         saveDisplayPreferences(preferences);
         applyAdPlanGating(preferences?.plan || 'free');
+        initAdSlots({ plan: preferences?.plan || 'free' });
 
         const currentTheme = readSavedTheme();
         const prefTheme = preferences?.theme;
