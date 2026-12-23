@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/png" href="/icon.png">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1324">
+    <meta name="description" content="Monthly expense tracking checklist and common spending leaks explainer from PesaTrack.">
+    <meta property="og:title" content="Expense Tracking Checklist — PesaTrack">
+    <meta property="og:description" content="Track monthly expenses and spot common spending leaks.">
+    <meta property="og:type" content="website">
+    <title>Expense Tracking Checklist — PesaTrack</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("pesatrack_theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.dataset.theme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <script type="module" src="../js/modules/auth-pages.js"></script>
+  </head>
+  <body data-page="expense-checklist">
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="PesaTrack home">
+        <span class="brand__mark" aria-hidden="true">P</span>
+        <span>PesaTrack</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="button button--quiet" href="../index.html">Home</a>
+        <a class="button button--quiet" href="budget-calculator.html">Budget Calculator</a>
+        <a class="button button--quiet" href="savings-goal-guide.html">Savings Guide</a>
+        <a class="button button--quiet" href="privacy.html">Privacy Policy</a>
+        <a class="button button--quiet" href="terms.html">Terms of Service</a>
+        <a class="button" href="../login.html">Sign in</a>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Switch theme">Dark mode</button>
+      </nav>
+    </header>
+
+    <main class="guide-layout">
+      <article class="card">
+        <header class="section-heading">
+          <p class="eyebrow">Expense Checklist</p>
+          <h1>Monthly expense tracking checklist</h1>
+          <p>Review your spending each month and plug common leaks before they grow.</p>
+        </header>
+
+        <p class="notice" data-page-message role="status" aria-live="polite" hidden></p>
+
+        <section>
+          <h2>1. Monthly tracking checklist</h2>
+          <ul class="stack">
+            <li><input type="checkbox" id="c1"><label for="c1">Record every expense, even small purchases</label></li>
+            <li><input type="checkbox" id="c2"><label for="c2">Categorize each expense (food, transport, bills, etc.)</label></li>
+            <li><input type="checkbox" id="c3"><label for="c3">Compare actual spending to your budget limits</label></li>
+            <li><input type="checkbox" id="c4"><label for="c4">Identify any spending leaks or surprise charges</label></li>
+            <li><input type="checkbox" id="c5"><label for="c5">Move any leftover funds to savings</label></li>
+            <li><input type="checkbox" id="c6"><label for="c6">Plan next month&rsquo;s budget based on this month&rsquo;s data</label></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>2. Common spending leaks</h2>
+          <div class="card" style="margin-top: var(--space-4); padding: var(--space-4);">
+            <table>
+              <thead>
+                <tr><th>Leak</th><th>What it costs</th><th>Quick fix</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Frequent small takeaway meals</td>
+                  <td>Adds up quickly over a month</td>
+                  <td>Pack lunch a few days per week</td>
+                </tr>
+                <tr>
+                  <td>Unused subscriptions</td>
+                  <td>Monthly charges you forget about</td>
+                  <td>Cancel services you no longer use</td>
+                </tr>
+                <tr>
+                  <td>Impulse purchases</td>
+                  <td>Unplanned spending at checkout</td>
+                  <td>Use a 24-hour waiting rule</td>
+                </tr>
+                <tr>
+                  <td>Data and airtime top-ups</td>
+                  <td>Frequent small recharges</td>
+                  <td>Buy weekly or monthly bundles instead</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>3. Track it in PesaTrack</h2>
+          <p>Recording every expense takes seconds and shows you exactly where your money goes each month.</p>
+          <p><a class="button" href="../login.html">Sign in to PesaTrack</a> to start tracking expenses.</p>
+        </section>
+
+        <section class="ad-slot" data-ad-slot="native" aria-label="Sponsored" hidden>
+          <span class="ad-slot__label">Sponsored</span>
+          <div class="ad-slot__body"></div>
+        </section>
+      </article>
+
+      <section class="ad-slot" data-ad-slot="banner" aria-label="Sponsored" hidden>
+        <span class="ad-slot__label">Sponsored</span>
+        <div class="ad-slot__body"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <nav aria-label="Legal links">
+        <a href="../privacy.html">Privacy Policy</a>
+        <span aria-hidden="true">·</span>
+        <a href="../terms.html">Terms of Service</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">Back to PesaTrack home</a>
+      </nav>
+      <p>PesaTrack · Personal finance, with clarity.</p>
+    </footer>
+  </body>
+</html>
