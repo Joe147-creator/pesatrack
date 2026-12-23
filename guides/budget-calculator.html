@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/png" href="/icon.png">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1324">
+    <meta name="description" content="Free 50/30/20 budget calculator from PesaTrack. Split your income into needs, wants, and savings.">
+    <meta property="og:title" content="50/30/20 Budget Calculator — PesaTrack">
+    <meta property="og:description" content="Plan your monthly budget with the 50/30/20 rule.">
+    <meta property="og:type" content="website">
+    <title>50/30/20 Budget Calculator — PesaTrack</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("pesatrack_theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.dataset.theme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <script type="module" src="../js/modules/auth-pages.js"></script>
+  </head>
+  <body data-page="budget-calculator">
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="PesaTrack home">
+        <span class="brand__mark" aria-hidden="true">P</span>
+        <span>PesaTrack</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="button button--quiet" href="../index.html">Home</a>
+        <a class="button button--quiet" href="savings-goal-guide.html">Savings Guide</a>
+        <a class="button button--quiet" href="expense-checklist.html">Expense Checklist</a>
+        <a class="button button--quiet" href="privacy.html">Privacy Policy</a>
+        <a class="button button--quiet" href="terms.html">Terms of Service</a>
+        <a class="button" href="../login.html">Sign in</a>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Switch theme">Dark mode</button>
+      </nav>
+    </header>
+
+    <main class="guide-layout">
+      <article class="card">
+        <header class="section-heading">
+          <p class="eyebrow">Budget Calculator</p>
+          <h1>50/30/20 budget planner</h1>
+          <p>Split your monthly after-tax income into needs (50%), wants (30%), and savings or debt repayment (20%).</p>
+        </header>
+
+        <p class="notice" data-page-message role="status" aria-live="polite" hidden></p>
+
+        <form class="form stack" id="budget-form" novalidate>
+          <div class="field">
+            <label class="field__label" for="monthly-income">Monthly after-tax income (TZS)</label>
+            <input class="input" id="monthly-income" name="monthlyIncome" type="number" min="0" step="any" required placeholder="e.g. 500000" aria-describedby="income-error">
+            <p class="field__error" id="income-error" data-error-for="monthlyIncome"></p>
+          </div>
+          <div class="notice" id="budget-result" role="status" aria-live="polite" hidden></div>
+
+          <div class="cluster">
+            <button class="button" type="button" id="calc-calculate">Calculate split</button>
+            <button class="button button--secondary" type="reset">Reset</button>
+          </div>
+        </form>
+
+        <section id="budget-breakdown" hidden>
+          <h2>Your suggested split</h2>
+          <div class="grid-budget" aria-label="Budget breakdown">
+            <div class="card">
+              <h3>Needs — 50%</h3>
+              <p class="value-with-unit"><span class="prefix">TZS</span><span id="amt-needs" data-summary="needs">0</span></p>
+              <p class="field__hint">Rent, food, transport, utilities, minimum loan payments.</p>
+            </div>
+            <div class="card">
+              <h3>Wants — 30%</h3>
+              <p class="value-with-unit"><span class="prefix">TZS</span><span id="amt-wants" data-summary="wants">0</span></p>
+              <p class="field__hint">Entertainment, dining out, hobbies, subscriptions.</p>
+            </div>
+            <div class="card">
+              <h3>Savings &amp; debt — 20%</h3>
+              <p class="value-with-unit"><span class="prefix">TZS</span><span id="amt-savings" data-summary="savings">0</span></p>
+              <p class="field__hint">Emergency fund, savings goals, extra debt payments.</p>
+            </div>
+          </div>
+          <p class="field__hint">Want to track these against actual spending? <a href="../login.html">Sign in to PesaTrack</a> to record income and expenses.</p>
+        </section>
+
+        <section class="ad-slot" data-ad-slot="native" aria-label="Sponsored" hidden>
+          <span class="ad-slot__label">Sponsored</span>
+          <div class="ad-slot__body"></div>
+        </section>
+      </article>
+
+      <section class="ad-slot" data-ad-slot="banner" aria-label="Sponsored" hidden>
+        <span class="ad-slot__label">Sponsored</span>
+        <div class="ad-slot__body"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <nav aria-label="Legal links">
+        <a href="../privacy.html">Privacy Policy</a>
+        <span aria-hidden="true">·</span>
+        <a href="../terms.html">Terms of Service</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">Back to PesaTrack home</a>
+      </nav>
+      <p>PesaTrack · Personal finance, with clarity.</p>
+    </footer>
+    <script>
+      (function () {
+        const incomeInput = document.getElementById('monthly-income');
+        const calcBtn = document.getElementById('calc-calculate');
+        const resultNotice = document.getElementById('budget-result');
+        const breakdown = document.getElementById('budget-breakdown');
+        const needsEl = document.getElementById('amt-needs');
+        const wantsEl = document.getElementById('amt-wants');
+        const savingsEl = document.getElementById('amt-savings');
+
+        function formatMoney(value) {
+          return value.toLocaleString('en-TZ', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+        }
+
+        function showError(message) {
+          resultNotice.hidden = false;
+          resultNotice.dataset.kind = 'error';
+          resultNotice.textContent = message;
+          breakdown.hidden = true;
+        }
+
+        function showResult(needs, wants, savings) {
+          resultNotice.hidden = true;
+          needsEl.textContent = formatMoney(needs);
+          wantsEl.textContent = formatMoney(wants);
+          savingsEl.textContent = formatMoney(savings);
+          breakdown.hidden = false;
+        }
+
+        calcBtn.addEventListener('click', () => {
+          const value = parseFloat(incomeInput.value);
+          if (!value || value < 0) {
+            showError('Please enter a valid monthly income.');
+            return;
+          }
+          showResult(value * 0.5, value * 0.3, value * 0.2);
+        });
+
+        incomeInput.addEventListener('input', () => {
+          breakdown.hidden = true;
+          resultNotice.hidden = true;
+        });
+      })();
+    </script>
+  </body>
+</html>

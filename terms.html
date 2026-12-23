@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/png" href="/icon.png">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1324">
+    <meta name="description" content="PesaTrack Terms of Service — the terms governing your use of the app.">
+    <meta property="og:title" content="Terms of Service — PesaTrack">
+    <meta property="og:description" content="Terms of Service governing your use of PesaTrack.">
+    <meta property="og:type" content="website">
+    <title>Terms of Service — PesaTrack</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("pesatrack_theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.dataset.theme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <script type="module" src="../js/modules/auth-pages.js"></script>
+  </head>
+  <body data-page="terms">
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="PesaTrack home">
+        <span class="brand__mark" aria-hidden="true">P</span>
+        <span>PesaTrack</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="button button--quiet" href="../index.html">Home</a>
+        <a class="button button--quiet" href="privacy.html">Privacy Policy</a>
+        <a class="button" href="../login.html">Sign in</a>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Switch theme">Dark mode</button>
+      </nav>
+    </header>
+
+    <main class="guide-layout">
+      <article class="card">
+        <header class="section-heading">
+          <p class="eyebrow">Terms of Service</p>
+          <h1>Terms of use.</h1>
+        </header>
+
+        <p class="notice" data-page-message role="status" aria-live="polite" hidden></p>
+
+        <section>
+          <h2>1. Acceptance of terms</h2>
+          <p>By accessing or using PesaTrack, you agree to these terms. If you do not agree, you may not use the app.</p>
+        </section>
+
+        <section>
+          <h2>2. Use of the app</h2>
+          <p>PesaTrack is a personal finance tracking tool. You are responsible for the accuracy of the records you enter. The app does not provide financial advice, and nothing in it should be treated as a credit score or professional recommendation.</p>
+        </section>
+
+        <section>
+          <h2>3. Account security</h2>
+          <p>You must keep your login credentials secure. PesaTrack uses Firebase Authentication to verify your identity. Report any unauthorized access to <a href="mailto:batholomeo022@gmail.com">batholomeo022@gmail.com</a> immediately.</p>
+        </section>
+
+        <section>
+          <h2>4. Advertising</h2>
+          <p>Public pages may display advertisements served by Google AdSense. Ads are disabled until AdSense approval and are never shown on login, signup, or password-reset pages, nor while modals or empty-state screens are open.</p>
+        </section>
+
+        <section>
+          <h2>5. Limitation of liability</h2>
+          <p>PesaTrack is provided "as is" without warranties of any kind. We are not liable for any financial decisions you make based on information in the app.</p>
+        </section>
+
+        <section>
+          <h2>6. Changes to these terms</h2>
+          <p>We may update these terms from time to time. Continued use of PesaTrack after changes are posted constitutes acceptance of the revised terms.</p>
+        </section>
+
+        <section>
+          <h2>7. Contact us</h2>
+          <p>Questions about these terms? Email us at <a href="mailto:batholomeo022@gmail.com">batholomeo022@gmail.com</a>.</p>
+        </section>
+
+        <section class="ad-slot" data-ad-slot="native" aria-label="Sponsored" hidden>
+          <span class="ad-slot__label">Sponsored</span>
+          <div class="ad-slot__body"></div>
+        </section>
+      </article>
+
+      <section class="ad-slot" data-ad-slot="banner" aria-label="Sponsored" hidden>
+        <span class="ad-slot__label">Sponsored</span>
+        <div class="ad-slot__body"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <nav aria-label="Legal links">
+        <a href="../privacy.html">Privacy Policy</a>
+        <span aria-hidden="true">·</span>
+        <a href="terms.html">Terms of Service</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">Back to PesaTrack home</a>
+      </nav>
+      <p>PesaTrack · Personal finance, with clarity.</p>
+    </footer>
+  </body>
+</html>

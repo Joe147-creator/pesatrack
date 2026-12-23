@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/png" href="/icon.png">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1324">
+    <meta name="description" content="Emergency fund and savings goal guide from PesaTrack. Learn how to set and reach savings targets.">
+    <meta property="og:title" content="Savings Goal Guide — PesaTrack">
+    <meta property="og:description" content="Build an emergency fund and reach your savings targets with PesaTrack.">
+    <meta property="og:type" content="website">
+    <title>Savings Goal Guide — PesaTrack</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("pesatrack_theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.dataset.theme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <script type="module" src="../js/modules/auth-pages.js"></script>
+  </head>
+  <body data-page="savings-goal-guide">
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="PesaTrack home">
+        <span class="brand__mark" aria-hidden="true">P</span>
+        <span>PesaTrack</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="button button--quiet" href="../index.html">Home</a>
+        <a class="button button--quiet" href="budget-calculator.html">Budget Calculator</a>
+        <a class="button button--quiet" href="expense-checklist.html">Expense Checklist</a>
+        <a class="button button--quiet" href="privacy.html">Privacy Policy</a>
+        <a class="button button--quiet" href="terms.html">Terms of Service</a>
+        <a class="button" href="../login.html">Sign in</a>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Switch theme">Dark mode</button>
+      </nav>
+    </header>
+
+    <main class="guide-layout">
+      <article class="card">
+        <header class="section-heading">
+          <p class="eyebrow">Savings Guide</p>
+          <h1>Build your savings, one goal at a time</h1>
+          <p>Practical steps for an emergency fund and savings targets that fit your income.</p>
+        </header>
+
+        <p class="notice" data-page-message role="status" aria-live="polite" hidden></p>
+
+        <section>
+          <h2>1. Start with an emergency fund</h2>
+          <p>An emergency fund covers 3&ndash;6 months of essential expenses. Start small &mdash; even TZS 50,000 set aside monthly builds a buffer over time.</p>
+          <div class="card" style="margin-top: var(--space-4); padding: var(--space-4);">
+            <h3>Suggested starter targets</h3>
+            <ul class="stack">
+              <li><strong>Starter:</strong> TZS 200,000 &mdash; covers minor surprises</li>
+              <li><strong>Goal 1:</strong> 1 month of essential expenses</li>
+              <li><strong>Goal 2:</strong> 3 months of essential expenses</li>
+              <li><strong>Full fund:</strong> 6 months of essential expenses</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>2. Set a savings target</h2>
+          <p>Define what you&rsquo;re saving for, how much you need, and by when. Divide the total by the number of months to find your monthly contribution.</p>
+          <p class="value-with-unit"><span class="prefix">Formula</span><span>Monthly savings = Target amount &divide; Months to reach it</span></p>
+        </section>
+
+        <section>
+          <h2>3. Keep it separate</h2>
+          <p>Hold savings in a separate account or goal so you&rsquo;re not tempted to spend it. In PesaTrack, create a savings goal for each target and log contributions as you go.</p>
+          <p><a class="button" href="../login.html">Sign in to PesaTrack</a> to create and track savings goals.</p>
+        </section>
+
+        <section class="ad-slot" data-ad-slot="native" aria-label="Sponsored" hidden>
+          <span class="ad-slot__label">Sponsored</span>
+          <div class="ad-slot__body"></div>
+        </section>
+      </article>
+
+      <section class="ad-slot" data-ad-slot="banner" aria-label="Sponsored" hidden>
+        <span class="ad-slot__label">Sponsored</span>
+        <div class="ad-slot__body"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <nav aria-label="Legal links">
+        <a href="../privacy.html">Privacy Policy</a>
+        <span aria-hidden="true">·</span>
+        <a href="../terms.html">Terms of Service</a>
+        <span aria-hidden="true">·</span>
+        <a href="../index.html">Back to PesaTrack home</a>
+      </nav>
+      <p>PesaTrack · Personal finance, with clarity.</p>
+    </footer>
+  </body>
+</html>
