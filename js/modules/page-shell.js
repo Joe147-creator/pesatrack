@@ -415,17 +415,16 @@ export function initializePageShell(activePage) {
 
   // Hover prefetch: start loading the next page when a sidebar link is hovered.
   // Keeps at most one <link rel="prefetch"> in the document (no duplicates).
-  let prefetchLink = null;
-
   function prefetchPage(href) {
     if (!href) {
       return;
     }
-    if (prefetchLink && prefetchLink.getAttribute('href') === href) {
+    const existingLinks = Array.from(document.head.querySelectorAll('link[rel="prefetch"]'));
+    if (existingLinks.some((link) => link.getAttribute('href') === href)) {
       return;
     }
-    prefetchLink?.remove();
-    prefetchLink = document.createElement('link');
+    existingLinks.forEach((link) => link.remove());
+    const prefetchLink = document.createElement('link');
     prefetchLink.rel = 'prefetch';
     prefetchLink.href = href;
     document.head.appendChild(prefetchLink);
