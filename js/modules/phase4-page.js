@@ -32,7 +32,13 @@ export function initializeAuthenticatedPage(activePage, onUser, missingConfigMes
     return cleanup;
   };
   const clearCleanups = () => {
-    cleanups.forEach((cleanup) => cleanup());
+    cleanups.forEach((cleanup) => {
+      try {
+        cleanup();
+      } catch (error) {
+        console.error('Cleanup callback failed.', error);
+      }
+    });
     cleanups.clear();
   };
 
@@ -49,6 +55,8 @@ export function initializeAuthenticatedPage(activePage, onUser, missingConfigMes
   observeAuthState(
     async (user) => {
       if (!user) {
+        activeUid = '';
+        clearCleanups();
         window.location.replace('../login.html');
         return;
       }
@@ -57,16 +65,20 @@ export function initializeAuthenticatedPage(activePage, onUser, missingConfigMes
       }
 
       clearCleanups();
-      activeUid = user.uid;
+      const pendingUid = user.uid;
       try {
         await pageShell.setUser(user);
         await onUser(user, addCleanup);
+        activeUid = pendingUid;
       } catch (error) {
+        activeUid = '';
+        clearCleanups();
         console.error(`Unable to initialize the ${activePage} page.`, error);
         showPageNotice('Could not load this page. Check your connection and Firebase access.');
       }
     },
     (error) => {
+      activeUid = '';
       console.error('Unable to verify the current user.', error);
       showPageNotice('Could not verify your account. Please sign in again.');
     }

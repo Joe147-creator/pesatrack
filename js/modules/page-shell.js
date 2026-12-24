@@ -17,6 +17,7 @@ let profileChannel = null;
 let profileSyncInitialized = false;
 let activeProfileUserId = '';
 let activeProfileUser = null;
+let setUserRequestId = 0;
 
 const navigation = [
   { id: 'dashboard', label: 'Dashboard', href: 'dashboard.html', icon: '▦' },
@@ -91,8 +92,9 @@ function renderShell(mount, activePage) {
     `);
   }
 
-  const content = mount.querySelector('[data-page-content]');
-  const main = mount.querySelector('.app-main');
+  const content =
+    mount.querySelector('[data-page-content]') || document.querySelector('[data-page-content]');
+  const main = mount.querySelector('.app-main') || document.querySelector('.app-main');
   if (content && main && content.parentElement !== main) {
     main.append(content);
   }
@@ -328,10 +330,14 @@ export function publishUserProfileUpdate(user, photoSource, photoOverride = fals
   if (!profileChannel) {
     return;
   }
-  profileChannel.postMessage({
-    uid: user.uid,
-    ...profile
-  });
+  try {
+    profileChannel.postMessage({
+      uid: user.uid,
+      ...profile
+    });
+  } catch (error) {
+    console.warn('Profile update broadcast failed.', error);
+  }
 }
 
 export function initializePageShell(activePage) {
@@ -414,6 +420,7 @@ export function initializePageShell(activePage) {
 
   return {
     async setUser(user) {
+      const requestId = ++setUserRequestId;
       activeProfileUserId = user.uid;
       activeProfileUser = {
         uid: user.uid,
@@ -435,6 +442,9 @@ export function initializePageShell(activePage) {
           photoURL,
           hasProfilePhotoOverride
         } = await getUserSettingsAndProfile(user.uid);
+        if (requestId !== setUserRequestId || activeProfileUserId !== user.uid) {
+          return preferences;
+        }
         activeProfileUser = {
           uid: user.uid,
           displayName: displayName || user.displayName || '',
@@ -472,6 +482,9 @@ export function initializePageShell(activePage) {
 
         return preferences;
       } catch (error) {
+        if (requestId !== setUserRequestId) {
+          return null;
+        }
         console.error('Unable to load account preferences.', error);
         const notice = document.querySelector('[data-page-message]');
         if (notice) {
