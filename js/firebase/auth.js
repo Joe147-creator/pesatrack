@@ -103,13 +103,38 @@ export async function getAuthInstance() {
   return auth;
 }
 
-export async function observeAuthState(callback) {
+export async function observeAuthState(callback, onError) {
   if (typeof callback !== 'function') {
     throw new TypeError('An authentication state callback is required.');
   }
 
-  const { auth, sdk } = await getAuthContext();
-  return sdk.onAuthStateChanged(auth, callback);
+  try {
+    const { auth, sdk } = await getAuthContext();
+    return sdk.onAuthStateChanged(
+      auth,
+      (user) => {
+        Promise.resolve(callback(user)).catch((error) => {
+          if (typeof onError === 'function') {
+            onError(error);
+          } else {
+            console.error('Auth state callback failed:', error);
+          }
+        });
+      },
+      (error) => {
+        if (typeof onError === 'function') {
+          onError(error);
+        } else {
+          console.error('Auth state observer error:', error);
+        }
+      }
+    );
+  } catch (error) {
+    if (typeof onError === 'function') {
+      onError(error);
+    }
+    throw error;
+  }
 }
 
 export async function registerWithEmail(email, password, displayName) {

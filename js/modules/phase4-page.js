@@ -46,28 +46,31 @@ export function initializeAuthenticatedPage(activePage, onUser, missingConfigMes
     return { pageShell, addCleanup, configured: false };
   }
 
-  observeAuthState(async (user) => {
-    if (!user) {
-      window.location.replace('../login.html');
-      return;
-    }
-    if (user.uid === activeUid) {
-      return;
-    }
+  observeAuthState(
+    async (user) => {
+      if (!user) {
+        window.location.replace('../login.html');
+        return;
+      }
+      if (user.uid === activeUid) {
+        return;
+      }
 
-    clearCleanups();
-    activeUid = user.uid;
-    try {
-      await pageShell.setUser(user);
-      await onUser(user, addCleanup);
-    } catch (error) {
-      console.error(`Unable to initialize the ${activePage} page.`, error);
-      showPageNotice('Could not load this page. Check your connection and Firebase access.');
+      clearCleanups();
+      activeUid = user.uid;
+      try {
+        await pageShell.setUser(user);
+        await onUser(user, addCleanup);
+      } catch (error) {
+        console.error(`Unable to initialize the ${activePage} page.`, error);
+        showPageNotice('Could not load this page. Check your connection and Firebase access.');
+      }
+    },
+    (error) => {
+      console.error('Unable to verify the current user.', error);
+      showPageNotice('Could not verify your account. Please sign in again.');
     }
-  }).catch((error) => {
-    console.error('Unable to verify the current user.', error);
-    showPageNotice('Could not verify your account. Please sign in again.');
-  }).then((unsubscribe) => {
+  ).then((unsubscribe) => {
     if (typeof unsubscribe === 'function') {
       addCleanup(unsubscribe);
     }
