@@ -96,7 +96,19 @@ function renderShell(mount, activePage) {
     mount.querySelector('[data-page-content]') || document.querySelector('[data-page-content]');
   const main = mount.querySelector('.app-main') || document.querySelector('.app-main');
   if (content && main && content.parentElement !== main) {
+    const oldParent = content.parentElement;
     main.append(content);
+    // Remove an empty, redundant .app-main wrapper left behind after the move.
+    // A leftover empty .app-main with min-height: 100dvh pushes page content
+    // below the viewport, causing the "blink then vanish" symptom.
+    if (
+      oldParent &&
+      oldParent !== main &&
+      oldParent.classList.contains('app-main') &&
+      oldParent.children.length === 0
+    ) {
+      oldParent.remove();
+    }
   }
   if (content && !content.querySelector('.page-context')) {
     addPageContext(content, activePage);
