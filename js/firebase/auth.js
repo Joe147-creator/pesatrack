@@ -108,32 +108,46 @@ export async function observeAuthState(callback, onError) {
     throw new TypeError('An authentication state callback is required.');
   }
 
-  try {
-    const { auth, sdk } = await getAuthContext();
-    return sdk.onAuthStateChanged(
-      auth,
-      (user) => {
-        Promise.resolve(callback(user)).catch((error) => {
-          if (typeof onError === 'function') {
-            onError(error);
-          } else {
-            console.error('Auth state callback failed:', error);
-          }
-        });
-      },
-      (error) => {
-        if (typeof onError === 'function') {
-          onError(error);
-        } else {
-          console.error('Auth state observer error:', error);
-        }
-      }
-    );
-  } catch (error) {
+  let queue = Promise.resolve();
+  let disposed = false;
+
+  const reportError = (error) => {
     if (typeof onError === 'function') {
       onError(error);
+    } else {
+      console.error('Auth state observer error:', error);
     }
-    throw error;
+  };
+
+  try {
+    const { auth, sdk } = await getAuthContext();
+    if (disposed) {
+      return () => {};
+    }
+
+    const unsubscribe = sdk.onAuthStateChanged(
+      auth,
+      (user) => {
+        queue = queue
+          .then(() => callback(user))
+          .catch((error) => {
+            reportError(error);
+          });
+      },
+      (error) => {
+        reportError(error);
+      }
+    );
+
+    return () => {
+      disposed = true;
+      if (typeof unsubscribe === 'function') {
+        unsubscribe();
+      }
+    };
+  } catch (error) {
+    reportError(error);
+    return () => {};
   }
 }
 

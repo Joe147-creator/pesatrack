@@ -166,9 +166,6 @@ function renderBudgetProgress(month) {
     container.append(createEmptyState('No budgets for this month yet.'));
     return;
   }
-  if (renderToken !== chartRenderToken) {
-    return;
-  }
 
   budgets.forEach((budget) => {
     const spent = state.expenses
@@ -302,21 +299,26 @@ async function renderCharts(month) {
   const hasCategories = categoryTotals.size > 0;
   const hasTrends = incomeTrend.some((amount) => amount > 0) || expenseTrend.some((amount) => amount > 0);
 
+  let Chart;
+  if (hasComparison || hasCategories || hasTrends) {
+    try {
+      Chart = await getChartConstructor();
+    } catch (error) {
+      console.error('Unable to load Chart.js.', error);
+      showNotice('Charts could not be loaded. Your live financial summaries are still available.', 'warning');
+      return;
+    }
+    if (renderToken !== chartRenderToken) {
+      return;
+    }
+  }
+
   updateEmptyState('comparison', hasComparison);
   updateEmptyState('categories', hasCategories);
   updateEmptyState('trends', hasTrends);
   charts.forEach((chart) => chart.destroy());
   charts.clear();
   if (!hasComparison && !hasCategories && !hasTrends) {
-    return;
-  }
-
-  let Chart;
-  try {
-    Chart = await getChartConstructor();
-  } catch (error) {
-    console.error('Unable to load Chart.js.', error);
-    showNotice('Charts could not be loaded. Your live financial summaries are still available.', 'warning');
     return;
   }
 

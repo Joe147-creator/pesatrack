@@ -69,7 +69,7 @@ for (const file of readdirSync('pages').filter((f) => f.endsWith('.html')).sort(
   // Ensure shell ends with <div class="app-main">... and closes cleanly inside data-app-shell
   const normalizedShell = shell.includes('data-page-content')
     ? shell.replace(/<main\b[^>]*>[\s\S]*?<\/main>/, mainHtml)
-    : `${shell.replace(/<\/div>\s*$/, '')}\n  <div class="app-main">\n    ${mainHtml}\n  </div>`;
+    : `${shell.replace(/<\/div>\s*$/, '')}\n    ${mainHtml}\n  </div>`;
 
   html = html.replace(mountRegex, (_, openShell, _inner, closeTail) => {
     const wrapped = normalizedShell.trimEnd().endsWith('</div>')
