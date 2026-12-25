@@ -22,8 +22,13 @@ function setTheme(theme, dontSave = false) {
   const button = document.querySelector('[data-theme-toggle]');
   if (button) {
     const nextTheme = selectedTheme === 'dark' ? 'light' : 'dark';
-    button.textContent = `${nextTheme === 'dark' ? 'Dark' : 'Light'} mode`;
+    const compact = window.matchMedia('(max-width: 480px)').matches;
+    const label = compact
+      ? (nextTheme === 'dark' ? 'Dark' : 'Light')
+      : `${nextTheme === 'dark' ? 'Dark' : 'Light'} mode`;
+    button.textContent = label;
     button.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
+    button.title = `Switch to ${nextTheme} mode`;
   }
 
   if (!dontSave) {
@@ -55,6 +60,10 @@ function initializeTheme() {
       setTheme(nextTheme);
     };
     themeToggle.addEventListener('click', toggleTheme);
+    window.addEventListener('resize', () => {
+      const currentTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      setTheme(currentTheme, true);
+    });
   }
 }
 

@@ -19,6 +19,7 @@ import {
   updateIncome
 } from '../services/phase3-transaction-service.js';
 import { initializePageShell } from './page-shell.js';
+import { confirm } from '../modal.js';
 
 function option(value, label = value) {
   const element = document.createElement('option');
@@ -227,12 +228,11 @@ export function initializeRecordsPage(type) {
     }
 
     const submit = form.querySelector('[type="submit"]');
-    submit.disabled = true;
-    formMessage.hidden = true;
-    submit = form.querySelector('[type=\"submit\"]');
+    const defaultSubmitText = isIncome ? 'Save income' : 'Save expense';
     submit.disabled = true;
     submit.classList.add('button--loading');
     submit.textContent = 'Saving…';
+    formMessage.hidden = true;
     try {
       if (editingId) {
         await (isIncome ? updateIncome(userId, editingId, record) : updateExpense(userId, editingId, record));
@@ -241,17 +241,19 @@ export function initializeRecordsPage(type) {
       }
       dialog.close();
       form.reset();
+      editingId = null;
+      document.querySelector('[data-dialog-title]').textContent = `Add ${isIncome ? 'income' : 'expense'}`;
     } catch (error) {
       console.error(`Unable to save ${type} record.`, error);
-      formMessage.textContent = error.errors
+      formMessage.textContent = error?.errors
         ? Object.values(error.errors).join(' ')
-        : 'The record could not be saved. Check your connection and try again.';
+        : (error?.message || 'The record could not be saved. Check your connection and try again.');
       formMessage.dataset.kind = 'error';
       formMessage.hidden = false;
     } finally {
       submit.disabled = false;
       submit.classList.remove('button--loading');
-      submit.textContent = editingId ? 'Save' : 'Save';
+      submit.textContent = defaultSubmitText;
     }
   });
 

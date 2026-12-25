@@ -11,7 +11,7 @@ import {
 } from '../services/phase3-budget-service.js';
 import { subscribeExpenses } from '../services/phase3-transaction-service.js';
 import { initializePageShell } from './page-shell.js';
-import { confirm } from './modal.js';
+import { confirm } from '../modal.js';
 
 function localMonth(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
@@ -167,7 +167,14 @@ export function initializeBudgetsPage() {
     dialog.showModal();
   });
   document.querySelectorAll('[data-close-budget]').forEach((button) => (
-    button.addEventListener('click', () => dialog.close())
+    button.addEventListener('click', () => {
+      dialog.close();
+      editingId = null;
+      form.reset();
+      showFormErrors(form, {});
+      formMessage.hidden = true;
+      document.querySelector('[data-budget-dialog-title]').textContent = 'New budget';
+    })
   ));
 
   form.addEventListener('submit', async (event) => {
@@ -199,8 +206,11 @@ export function initializeBudgetsPage() {
       } else {
         await createBudget(userId, budget);
       }
+      editingId = null;
+      document.querySelector('[data-budget-dialog-title]').textContent = 'New budget';
       dialog.close();
       form.reset();
+      formMessage.hidden = true;
     } catch (error) {
       console.error('Unable to save budget.', error);
       formMessage.textContent = error.errors
@@ -211,7 +221,7 @@ export function initializeBudgetsPage() {
     } finally {
       submit.disabled = false;
       submit.classList.remove('button--loading');
-      submit.textContent = editingId ? 'Save budget' : 'Save budget';
+      submit.textContent = 'Save budget';
     }
   });
 
